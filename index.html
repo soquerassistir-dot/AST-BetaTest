@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advertise Stupid Things!!</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --win-bg: #008080; --win-face: #c0c0c0; --win-dark: #808080;
+  --win-darker: #404040; --win-black: #000; --win-white: #fff;
+  --win-blue: #000080; --win-blue-txt: #fff; --win-inactive: #808080;
+  --win-btn-hi: #fff; --win-btn-sh: #404040; --win-field: #fff;
+  --win-select: #000080; --ast-gold: #ff0;
+  --rarity-common: #4CAF50; --rarity-rare: #2196F3;
+  --rarity-veryrare: #9C27B0; --rarity-og: #F44336;
+}
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  font-family: 'MS Sans Serif', 'Segoe UI', Arial, sans-serif;
+  font-size: 11px; background: var(--win-bg); cursor: default; user-select: none;
+}
+.raised { border-top: 2px solid var(--win-btn-hi); border-left: 2px solid var(--win-btn-hi); border-right: 2px solid var(--win-btn-sh); border-bottom: 2px solid var(--win-btn-sh); }
+.sunken { border-top: 2px solid var(--win-btn-sh); border-left: 2px solid var(--win-btn-sh); border-right: 2px solid var(--win-btn-hi); border-bottom: 2px solid var(--win-btn-hi); }
+.w-btn {
+  background: var(--win-face); color: var(--win-black); padding: 3px 10px;
+  font-family: inherit; font-size: 11px; cursor: pointer; min-width: 75px;
+  border-top: 2px solid var(--win-btn-hi); border-left: 2px solid var(--win-btn-hi);
+  border-right: 2px solid var(--win-btn-sh); border-bottom: 2px solid var(--win-btn-sh);
+}
+.w-btn:active { border-top: 2px solid var(--win-btn-sh); border-left: 2px solid var(--win-btn-sh); border-right: 2px solid var(--win-btn-hi); border-bottom: 2px solid var(--win-btn-hi); padding: 4px 9px 2px 11px; }
+.w-btn:focus { outline: 1px dotted #000; outline-offset: -4px; }
+.w-btn:disabled { color: var(--win-dark); cursor: default; }
+.w-input, .w-select {
+  background: var(--win-field); color: var(--win-black); font-family: inherit;
+  font-size: 11px; padding: 2px 4px; width: 100%;
+  border-top: 2px solid var(--win-btn-sh); border-left: 2px solid var(--win-btn-sh);
+  border-right: 2px solid var(--win-btn-hi); border-bottom: 2px solid var(--win-btn-hi); outline: none;
+}
+.w-input:focus { outline: 1px solid #000; }
+textarea.w-input { resize: vertical; min-height: 50px; font-family: inherit; }
+#desktop { position: fixed; inset: 0; bottom: 28px; overflow: hidden; }
+#taskbar { position: fixed; bottom: 0; left: 0; right: 0; height: 28px; background: var(--win-face); border-top: 2px solid var(--win-btn-hi); display: flex; align-items: center; gap: 2px; padding: 2px 4px; z-index: 9999; }
+#start-btn { display: flex; align-items: center; gap: 4px; padding: 2px 6px; font-weight: bold; font-size: 11px; white-space: nowrap; min-width: 0; }
+.taskbar-sep { width: 2px; height: 22px; border-left: 1px solid var(--win-btn-sh); border-right: 1px solid var(--win-btn-hi); margin: 0 2px; }
+.taskbar-clock { margin-left: auto; background: var(--win-face); border-top: 1px solid var(--win-btn-sh); border-left: 1px solid var(--win-btn-sh); border-right: 1px solid var(--win-btn-hi); border-bottom: 1px solid var(--win-btn-hi); padding: 2px 8px; font-size: 11px; white-space: nowrap; }
+.taskbar-btn { background: var(--win-face); border-top: 2px solid var(--win-btn-hi); border-left: 2px solid var(--win-btn-hi); border-right: 2px solid var(--win-btn-sh); border-bottom: 2px solid var(--win-btn-sh); padding: 2px 8px; font-size: 11px; cursor: pointer; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.taskbar-btn.active { border-top: 2px solid var(--win-btn-sh); border-left: 2px solid var(--win-btn-sh); border-right: 2px solid var(--win-btn-hi); border-bottom: 2px solid var(--win-btn-hi); background: var(--win-face); }
+#wallet-taskbar { background: #000; color: var(--ast-gold); font-size: 11px; font-weight: bold; padding: 2px 8px; border-top: 1px solid var(--win-btn-sh); border-left: 1px solid var(--win-btn-sh); border-right: 1px solid var(--win-btn-hi); border-bottom: 1px solid var(--win-btn-hi); white-space: nowrap; }
+#messages-taskbar, #hangout-taskbar { background: var(--win-face); color: var(--win-blue); font-size: 11px; font-weight: bold; padding: 2px 8px; border-top: 1px solid var(--win-btn-hi); border-left: 1px solid var(--win-btn-hi); border-right: 1px solid var(--win-btn-sh); border-bottom: 1px solid var(--win-btn-sh); cursor: pointer; white-space: nowrap; display: none; }
+#hangout-taskbar { color: #800080; }
+#messages-taskbar.has-new, #hangout-taskbar.has-new { animation: msgBlink 0.8s infinite; }
+@keyframes msgBlink { 0%,100% { background: var(--win-face); } 50% { background: #ff0; } }
+.admin-badge { display: inline-block; background: #f00; color: #fff; font-size: 9px; font-weight: bold; padding: 0 3px; margin-left: 3px; border: 1px solid #800; vertical-align: middle; line-height: 14px; }
+.rarity-badge { display: inline-block; color: #fff; font-size: 8px; font-weight: bold; padding: 0 4px; margin-left: 3px; vertical-align: middle; line-height: 14px; border: 1px solid #000; }
+.rarity-common { background: var(--rarity-common); }
+.rarity-rare { background: var(--rarity-rare); }
+.rarity-veryrare { background: var(--rarity-veryrare); }
+.rarity-og { background: var(--rarity-og); animation: ogGlow 1s infinite; }
+@keyframes ogGlow { 0%,100% { box-shadow: 0 0 5px #F44336; } 50% { box-shadow: 0 0 15px #F44336, 0 0 25px #FF9800; } }
+.desktop-icon { display: flex; flex-direction: column; align-items: center; width: 72px; padding: 6px 4px; cursor: pointer; color: #fff; text-align: center; font-size: 11px; gap: 4px; }
+.desktop-icon .icon-img { width: 32px; height: 32px; image-rendering: pixelated; object-fit: contain; }
+.desktop-icon .icon-label { text-shadow: 1px 1px 1px #000; word-break: break-word; max-width: 70px; }
+.w-window { position: absolute; background: var(--win-face); border-top: 2px solid var(--win-btn-hi); border-left: 2px solid var(--win-btn-hi); border-right: 2px solid var(--win-btn-sh); border-bottom: 2px solid var(--win-btn-sh); display: flex; flex-direction: column; min-width: 200px; min-height: 100px; box-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+.w-window.hidden { display: none !important; }
+.title-bar { display: flex; align-items: center; background: var(--win-blue); color: var(--win-blue-txt); padding: 2px 3px; gap: 4px; cursor: move; flex-shrink: 0; }
+.title-bar.inactive { background: var(--win-inactive); }
+.title-bar-text { flex: 1; font-weight: bold; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 4px; }
+.title-bar-icon { width: 16px; height: 16px; image-rendering: pixelated; object-fit: contain; }
+.profile-pic-mini { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; border: 1px solid #fff; image-rendering: auto; }
+.profile-pic-small { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid var(--win-btn-sh); }
+.profile-pic-medium { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--win-dark); }
+.title-btns { display: flex; gap: 2px; flex-shrink: 0; }
+.title-btn { width: 16px; height: 14px; background: var(--win-face); border-top: 1px solid var(--win-btn-hi); border-left: 1px solid var(--win-btn-hi); border-right: 1px solid var(--win-btn-sh); border-bottom: 1px solid var(--win-btn-sh); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 9px; font-weight: bold; color: #000; }
+.menu-bar { display: flex; gap: 0; padding: 1px 2px; border-bottom: 1px solid var(--win-dark); flex-shrink: 0; background: var(--win-face); }
+.menu-item { padding: 4px 8px; cursor: pointer; font-size: 11px; position: relative; z-index: 5; }
+.menu-item:hover { background: var(--win-select); color: #fff; }
+.window-body { flex: 1; overflow: auto; padding: 6px; background: var(--win-face); }
+.status-bar { display: flex; gap: 2px; padding: 2px 4px; border-top: 1px solid var(--win-dark); flex-shrink: 0; }
+.status-cell { flex: 1; border-top: 1px solid var(--win-btn-sh); border-left: 1px solid var(--win-btn-sh); border-right: 1px solid var(--win-btn-hi); border-bottom: 1px solid var(--win-btn-hi); padding: 1px 4px; font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.listview { background: #fff; border-top: 2px solid var(--win-btn-sh); border-left: 2px solid var(--win-btn-sh); border-right: 2px solid var(--win-btn-hi); border-bottom: 2px solid var(--win-btn-hi); width: 100%; border-collapse: collapse; font-size: 11px; }
+.listview thead tr { background: var(--win-face); }
+.listview thead th { border-right: 1px solid var(--win-dark); padding: 2px 6px; text-align: left; font-weight: bold; border-bottom: 2px solid var(--win-btn-sh); white-space: nowrap; position: sticky; top: 0; background: var(--win-face); }
+.listview tbody tr:hover { background: #000080; color: #fff; cursor: pointer; }
+.listview td { padding: 2px 6px; border-bottom: 1px solid #e0e0e0; white-space: nowrap; overflow: hidden; max-width: 160px; text-overflow: ellipsis; }
+.listview .col-img { text-align: center; width: 40px; }
+.listview .col-price { color: #006400; font-weight: bold; }
+.market-thumb { width: 32px; height: 32px; object-fit: cover; border: 1px solid #888; }
+.form-table { width: 100%; border-spacing: 0; }
+.form-table td { padding: 3px 4px; vertical-align: middle; }
+.form-table td:first-child { white-space: nowrap; width: 100px; font-weight: bold; }
+.groupbox { border: 1px solid var(--win-dark); padding: 10px 8px 8px; position: relative; margin: 6px 0; }
+.groupbox-title { position: absolute; top: -7px; left: 8px; background: var(--win-face); padding: 0 4px; font-size: 11px; font-weight: bold; }
+.img-upload-area { display: flex; align-items: center; gap: 8px; padding: 6px; background: #fff; border-top: 2px solid var(--win-btn-sh); border-left: 2px solid var(--win-btn-sh); border-right: 2px solid var(--win-btn-hi); border-bottom: 2px solid var(--win-btn-hi); }
+.img-upload-preview { width: 64px; height: 64px; object-fit: cover; border: 2px solid var(--win-btn-sh); background: #eee; }
+.inv-icons { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: #fff; }
+.inv-item { width: 72px; display: flex; flex-direction: column; align-items: center; padding: 4px 2px; gap: 2px; font-size: 10px; text-align: center; border: 2px solid transparent; cursor: pointer; }
+.inv-item:hover { border: 2px dotted #000; background: #d0d0ff; }
+.inv-item.selected { border: 2px solid #000080; background: #c0c0ff; }
+.inv-item .inv-thumb { width: 48px; height: 48px; object-fit: cover; border: 1px solid #aaa; }
+.inv-item .inv-name { word-break: break-word; max-width: 68px; line-height: 1.2; }
+.inv-item .inv-price { font-size: 9px; }
+.msg-row { display: flex; gap: 8px; padding: 6px; border-bottom: 1px solid #ccc; align-items: flex-start; }
+.msg-row.unread { background: #e8e8ff; font-weight: bold; }
+.msg-icon { width: 24px; height: 24px; image-rendering: pixelated; object-fit: contain; }
+.msg-content { flex: 1; font-size: 11px; line-height: 1.4; }
+.msg-date { font-size: 10px; color: #888; white-space: nowrap; }
+.hangout-chat-area { flex: 1; overflow-y: auto; background: #fff; border: 2px inset #888; padding: 6px; margin-bottom: 6px; font-size: 11px; min-height: 200px; max-height: 350px; }
+.hangout-msg { padding: 4px 6px; margin-bottom: 3px; border-bottom: 1px solid #eee; display: flex; gap: 8px; align-items: flex-start; }
+.hangout-msg .ho-pic { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; border: 1px solid #888; flex-shrink: 0; }
+.hangout-msg .ho-body { flex: 1; }
+.hangout-msg .ho-user { font-weight: bold; color: #000080; }
+.hangout-msg .ho-time { font-size: 9px; color: #888; margin-left: 6px; }
+.hangout-msg .ho-text { color: #000; word-break: break-word; }
+.hangout-msg.global { background: #f0f0ff; }
+.hangout-msg.private { background: #fff0f0; }
+.hangout-msg.private .ho-user { color: #800080; }
+.hangout-input-area { display: flex; gap: 4px; }
+.hangout-tabs { display: flex; gap: 0; margin-bottom: 4px; }
+.hangout-tab { padding: 3px 10px; cursor: pointer; font-size: 11px; border-top: 2px solid var(--win-btn-hi); border-left: 2px solid var(--win-btn-hi); border-right: 2px solid var(--win-btn-sh); border-bottom: 2px solid var(--win-face); background: var(--win-face); }
+.hangout-tab.active { border-bottom: 2px solid var(--win-face); font-weight: bold; }
+.hangout-tab.has-new { color: #f00; animation: msgBlink 0.8s infinite; }
+.pv-contact-list { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; max-height: 80px; overflow-y: auto; }
+.pv-contact { padding: 3px 8px; cursor: pointer; font-size: 10px; border: 1px solid var(--win-dark); background: #e0e0ff; display: flex; align-items: center; gap: 4px; }
+.pv-contact:hover { background: var(--win-select); color: #fff; }
+.pv-contact.active { background: #800080; color: #fff; }
+.pv-add-contact { display: flex; gap: 4px; margin-bottom: 6px; }
+.profile-section { padding: 8px; background: #fff; border: 1px solid var(--win-dark); margin-bottom: 6px; }
+.profile-section h3 { font-size: 12px; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+#desktop-popups { position: fixed; inset: 0; bottom: 28px; pointer-events: none; z-index: 1000; }
+.desktop-popup { position: absolute; pointer-events: all; animation: popupIn 0.4s ease-out; cursor: pointer; }
+.desktop-popup.fading { animation: popupOut 0.3s ease-in forwards; }
+@keyframes popupIn { 0% { transform: scale(0); opacity: 0; } 80% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes popupOut { 100% { transform: scale(0); opacity: 0; } }
+.popup-card { background: #ffffcc; border: 3px solid #fa0; padding: 8px; box-shadow: 4px 4px 12px rgba(0,0,0,0.5); text-align: center; min-width: 130px; max-width: 180px; font-family: 'MS Sans Serif', Arial, sans-serif; font-size: 10px; }
+.popup-card.gift-popup { background: #ffe0e0; border-color: #f00; animation: giftPulse 0.5s infinite; }
+.popup-card.global-msg-popup { background: #e0e0ff; border-color: #00f; }
+.popup-card img { max-width: 56px; max-height: 56px; object-fit: contain; margin-bottom: 4px; border: 1px solid #aaa; }
+.popup-card .popup-title { font-weight: bold; font-size: 11px; color: #000; }
+.popup-card .popup-price { font-weight: bold; font-size: 11px; }
+.popup-card .popup-seller { font-size: 9px; color: #555; }
+@keyframes giftPulse { 0%,100% { border-color: #f00; } 50% { border-color: #f88; } }
+#toasts { position: fixed; top: 10px; right: 10px; z-index: 99999; display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
+.toast-notif { background: var(--win-face); padding: 6px 10px; font-size: 11px; max-width: 240px; display: flex; align-items: center; gap: 6px; box-shadow: 2px 2px 4px rgba(0,0,0,0.4); animation: tIn 0.2s ease, tOut 0.3s ease 2.5s forwards; border-top: 2px solid var(--win-btn-hi); border-left: 2px solid var(--win-btn-hi); border-right: 2px solid var(--win-btn-sh); border-bottom: 2px solid var(--win-btn-sh); }
+@keyframes tIn { from { transform: translateX(120%); } to { transform: translateX(0); } }
+@keyframes tOut { to { transform: translateX(120%); opacity: 0; } }
+.toast-notif .t-icon { width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; }
+#loading-screen { position: fixed; inset: 0; background: #000; color: #c0c0c0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; z-index: 100000; }
+#loading-screen h2 { font-size: 16px; color: #fff; }
+#start-menu { position: fixed; bottom: 28px; left: 0; background: var(--win-face); border-top: 2px solid var(--win-btn-hi); border-left: 2px solid var(--win-btn-hi); border-right: 2px solid var(--win-btn-sh); border-bottom: 2px solid var(--win-btn-sh); width: 190px; z-index: 99997; display: none; box-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+#start-menu.open { display: flex; }
+.start-menu-side { writing-mode: vertical-rl; transform: rotate(180deg); background: linear-gradient(var(--win-dark),var(--win-blue)); color: #fff; font-weight: bold; font-size: 14px; padding: 6px 4px; letter-spacing: 2px; flex-shrink: 0; }
+.start-menu-items { flex: 1; display: flex; flex-direction: column; }
+.smi { display: flex; align-items: center; gap: 8px; padding: 5px 8px; cursor: pointer; font-size: 11px; }
+.smi:hover { background: var(--win-select); color: #fff; }
+.smi .smi-icon { width: 20px; height: 20px; image-rendering: pixelated; object-fit: contain; }
+.smi-sep { border-top: 1px solid var(--win-dark); border-bottom: 1px solid var(--win-btn-hi); margin: 2px 0; }
+.w-window .resize-handle { position: absolute; bottom: 0; right: 0; width: 14px; height: 14px; cursor: se-resize; background: linear-gradient(135deg, transparent 33%, var(--win-dark) 33%, var(--win-dark) 44%, transparent 44%, transparent 55%, var(--win-dark) 55%, var(--win-dark) 66%, transparent 66%); }
+.ban-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 999999; display: flex; align-items: center; justify-content: center; flex-direction: column; color: #fff; text-align: center; }
+.ban-overlay h1 { font-size: 24px; margin-bottom: 10px; }
+::-webkit-scrollbar { width: 16px; height: 16px; }
+::-webkit-scrollbar-track { background: var(--win-face); border: 1px solid var(--win-dark); }
+::-webkit-scrollbar-thumb { background: var(--win-face); border-top: 2px solid var(--win-btn-hi); border-left: 2px solid var(--win-btn-hi); border-right: 2px solid var(--win-btn-sh); border-bottom: 2px solid var(--win-btn-sh); }
+::-webkit-scrollbar-button { background: var(--win-face); border-top: 2px solid var(--win-btn-hi); border-left: 2px solid var(--win-btn-hi); border-right: 2px solid var(--win-btn-sh); border-bottom: 2px solid var(--win-btn-sh); height: 16px; width: 16px; display: block; }
+::-webkit-scrollbar-corner { background: var(--win-face); }
+.trade-slot { display: flex; gap: 8px; padding: 8px; background: #fff; border: 2px inset #888; margin: 6px 0; min-height: 80px; flex-wrap: wrap; }
+.trade-item { width: 56px; text-align: center; font-size: 9px; cursor: pointer; padding: 2px; border: 1px solid transparent; }
+.trade-item:hover { border: 1px dotted #000; background: #ffeb3b; }
+.trade-item img { width: 40px; height: 40px; object-fit: cover; border: 1px solid #aaa; }
+.offer-row { display: flex; align-items: center; gap: 8px; padding: 6px; border-bottom: 1px solid #eee; font-size: 10px; }
+
+/* CALL WINDOW */
+.call-body { flex: 1; display: flex; align-items: center; justify-content: center; gap: 20px; padding: 10px; background: #e8e8e8; }
+.call-user { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.call-avatar { width: 72px; height: 72px; object-fit: cover; border: 3px solid transparent; background: #ccc; }
+.call-avatar.speaking { border-color: #00ff00; box-shadow: 0 0 12px rgba(0,255,0,0.5); }
+.call-username { font-size: 10px; font-weight: bold; color: #000; text-align: center; max-width: 80px; overflow: hidden; text-overflow: ellipsis; }
+.call-controls { display: flex; gap: 8px; justify-content: center; padding: 8px; background: var(--win-face); border-top: 1px solid var(--win-dark); flex-shrink: 0; }
+.call-btn { width: 36px; height: 36px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; border-top: 2px solid var(--win-btn-hi); border-left: 2px solid var(--win-btn-hi); border-right: 2px solid var(--win-btn-sh); border-bottom: 2px solid var(--win-btn-sh); background: var(--win-face); transition: background .15s; }
+.call-btn:active { border-top: 2px solid var(--win-btn-sh); border-left: 2px solid var(--win-btn-sh); border-right: 2px solid var(--win-btn-hi); border-bottom: 2px solid var(--win-btn-hi); }
+.call-btn.muted { background: #ffaa00; color: #fff; }
+.call-btn.end { background: #cc0000; color: #fff; font-size: 14px; }
+.call-btn.end:hover { background: #ff0000; }
+.call-status { text-align: center; font-size: 9px; color: #888; padding: 2px; background: var(--win-face); border-top: 1px solid var(--win-dark); }
+</style>
+</head>
+<body>
+
+<div id="loading-screen"><h2>Advertise Stupid Things!!</h2><div class="progress-bar-wrap" style="width:260px"><div class="progress-fill" id="load-bar" style="width:0%"></div></div><div class="load-detail" id="load-text">Starting...</div></div>
+<div id="ban-overlay" class="ban-overlay" style="display:none"><h1>🚫 Banned!</h1><p id="ban-reason"></p></div>
+<div id="desktop"><div style="position:absolute;top:16px;left:16px;display:flex;flex-direction:column;gap:8px" id="desktop-icons"></div></div>
+<div id="desktop-popups"></div>
+
+<div id="taskbar">
+  <button class="w-btn" id="start-btn" onclick="toggleStartMenu()"><img src="StartButton.png" style="width:16px;height:16px;image-rendering:pixelated"> Start</button>
+  <div class="taskbar-sep"></div><div id="taskbar-windows"></div>
+  <div id="hangout-taskbar" onclick="openWindow('hangout')">💬 Hangout</div>
+  <div id="messages-taskbar" onclick="openWindow('messages')">✉ Messages</div>
+  <div id="wallet-taskbar" style="display:none">0 A$T</div>
+  <div class="taskbar-clock" id="clock">12:00 PM</div>
+</div>
+
+<div id="start-menu">
+  <div class="start-menu-side">Windows 95</div>
+  <div class="start-menu-items">
+    <div class="smi" onclick="openWindow('market');closeStartMenu()"><img class="smi-icon" src="ShopIcon.png"> Marketplace</div>
+    <div class="smi" onclick="openWindow('post');closeStartMenu()"><img class="smi-icon" src="PostadIcon.png"> Post Listing</div>
+    <div class="smi" onclick="openWindow('inventory');closeStartMenu()"><img class="smi-icon" src="InventoryIcon.png"> My Inventory</div>
+    <div class="smi" onclick="openWindow('hangout');closeStartMenu()"><img class="smi-icon" src="MessagesIcon.png"> Hangout</div>
+    <div class="smi" onclick="openWindow('messages');closeStartMenu()"><img class="smi-icon" src="MessagesIcon.png"> Messages</div>
+    <div class="smi" onclick="openWindow('trades');closeStartMenu()"><img class="smi-icon" src="ShopIcon.png"> Trades</div>
+    <div class="smi" onclick="openWindow('profile');closeStartMenu()"><img class="smi-icon" src="ProfileIcon.png"> Search Profile</div>
+    <div class="smi" onclick="openWindow('settings');closeStartMenu()"><img class="smi-icon" src="LoginIcon.png"> Settings</div>
+    <div class="smi" onclick="openWindow('about');closeStartMenu()"><img class="smi-icon" src="ProfileIcon.png"> About AST</div>
+    <div class="smi-sep"></div>
+    <div class="smi" id="smi-logout" style="display:none" onclick="doLogout();closeStartMenu()"><img class="smi-icon" src="LogoutIcon.png"> Log Out</div>
+    <div class="smi" id="smi-login" onclick="openWindow('auth');closeStartMenu()"><img class="smi-icon" src="LoginIcon.png"> Log In</div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<div class="w-window hidden" id="win-auth" style="width:340px;left:200px;top:60px;z-index:10">
+  <div class="title-bar" id="tb-auth"><span class="title-bar-text"><img class="title-bar-icon" src="LoginIcon.png"> Login</span><div class="title-btns"><div class="title-btn" onclick="closeWindow('auth')">✕</div></div></div>
+  <div class="window-body" style="padding:10px">
+    <div style="display:flex;gap:0;margin-bottom:-1px"><div class="w-btn" id="tab-login" onclick="switchTab('login')" style="border-bottom:2px solid var(--win-face)">Log In</div><div class="w-btn" id="tab-register" onclick="switchTab('register')">Register</div></div>
+    <div class="sunken" style="padding:10px">
+      <div id="auth-login-panel"><div id="login-err" style="color:red;font-size:11px;margin-bottom:6px;display:none"></div><table class="form-table"><tr><td>Username:</td><td><input class="w-input" id="login-user"></td></tr><tr><td>Password:</td><td><input class="w-input" type="password" id="login-pass"></td></tr></table><div style="margin-top:6px"><input type="checkbox" id="remember-me"> <label for="remember-me" style="font-size:11px;cursor:pointer">Remember me</label></div><div style="margin-top:10px;text-align:right"><button class="w-btn" onclick="doLogin()">OK</button> <button class="w-btn" onclick="closeWindow('auth')">Cancel</button></div></div>
+      <div id="auth-reg-panel" style="display:none"><div id="reg-err" style="color:red;font-size:11px;margin-bottom:6px;display:none"></div><table class="form-table"><tr><td>Username:</td><td><input class="w-input" id="reg-user" maxlength="20"></td></tr><tr><td>Password:</td><td><input class="w-input" type="password" id="reg-pass"></td></tr><tr><td>Confirm:</td><td><input class="w-input" type="password" id="reg-pass2"></td></tr></table><div style="margin-top:10px;text-align:right"><button class="w-btn" onclick="doRegister()">Create</button> <button class="w-btn" onclick="closeWindow('auth')">Cancel</button></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="w-window hidden" id="win-market" style="width:760px;left:20px;top:20px;z-index:10">
+  <div class="title-bar" id="tb-market"><span class="title-bar-text"><img class="title-bar-icon" src="ShopIcon.png"> Marketplace <span style="font-size:9px;color:#ff0;margin-left:8px">LIVE</span></span><div class="title-btns"><div class="title-btn" onclick="minimizeWindow('market')">_</div><div class="title-btn" onclick="closeWindow('market')">✕</div></div></div>
+  <div class="menu-bar"><span class="menu-item" onclick="openWindow('post')">Post Ad</span><span class="menu-item" onclick="claimBonus()">Daily Bonus</span></div>
+  <div class="window-body" style="padding:4px;display:flex;flex-direction:column;gap:4px;height:420px">
+    <div style="display:flex;gap:4px"><input class="w-input" id="mkt-search" placeholder="Search..." style="width:160px" oninput="renderMarketTable()"><select class="w-select" id="mkt-cat" style="width:130px" onchange="renderMarketTable()"><option value="all">All</option></select><select class="w-select" id="mkt-sort" style="width:130px" onchange="renderMarketTable()"><option value="newest">Newest</option><option value="cheap">Cheapest</option><option value="expensive">Most Expensive</option></select></div>
+    <div style="flex:1;overflow:auto"><table class="listview"><thead><tr><th class="col-img">Img</th><th>Title</th><th>Rarity</th><th>Price</th><th>Seller</th><th>Posted</th></tr></thead><tbody id="market-tbody"></tbody></table></div>
+    <div id="mkt-detail" style="display:none;border-top:1px solid var(--win-dark);padding-top:4px"></div>
+  </div>
+  <div class="status-bar"><div class="status-cell" id="mkt-status">Live</div><div class="status-cell" style="flex:0 0 140px" id="mkt-wallet">-- A$T</div></div>
+  <div class="resize-handle"></div>
+</div>
+
+<div class="w-window hidden" id="win-post" style="width:380px;left:120px;top:80px;z-index:10">
+  <div class="title-bar" id="tb-post"><span class="title-bar-text"><img class="title-bar-icon" src="PostadIcon.png"> Post Listing</span><div class="title-btns"><div class="title-btn" onclick="closeWindow('post')">✕</div></div></div>
+  <div class="window-body" style="padding:8px"><div id="post-err" style="color:red;font-size:11px;margin-bottom:6px;display:none"></div><table class="form-table"><tr><td>Title:*</td><td><input class="w-input" id="post-title" placeholder="Item name"></td></tr><tr><td>Category:*</td><td><select class="w-select" id="post-cat"></select></td></tr><tr><td>Price:*</td><td><input class="w-input" type="number" id="post-price" min="1" value="100"></td></tr><tr><td>Desc:</td><td><textarea class="w-input" id="post-desc" placeholder="Description..."></textarea></td></tr></table>
+    <div class="groupbox" style="margin-top:6px"><span class="groupbox-title">Image</span><div class="img-upload-area"><img class="img-upload-preview" id="img-preview" src="" style="display:flex;align-items:center;justify-content:center;color:#888;background:#eee;"><div><input type="file" id="img-file" accept="image/*" style="display:none" onchange="previewImage()"><button class="w-btn" onclick="document.getElementById('img-file').click()">Browse...</button><button class="w-btn" onclick="clearImage()" style="margin-left:4px">Clear</button></div></div></div>
+    <div style="text-align:right;margin-top:8px"><button class="w-btn" onclick="submitPost()">Post</button> <button class="w-btn" onclick="closeWindow('post')">Cancel</button></div>
+  </div>
+  <div class="resize-handle"></div>
+</div>
+
+<div class="w-window hidden" id="win-inventory" style="width:500px;left:60px;top:40px;z-index:10">
+  <div class="title-bar" id="tb-inventory"><span class="title-bar-text"><img class="title-bar-icon" src="InventoryIcon.png"> My Inventory</span><div class="title-btns"><div class="title-btn" onclick="minimizeWindow('inventory')">_</div><div class="title-btn" onclick="closeWindow('inventory')">✕</div></div></div>
+  <div class="window-body" style="padding:4px;height:400px;display:flex;flex-direction:column">
+    <div style="padding:6px;background:var(--win-face);border-bottom:1px solid var(--win-dark);font-size:11px" id="inv-header">...</div>
+    <div style="display:flex;gap:4px;padding:4px"><button class="w-btn" onclick="openWindow('trades')" style="font-size:10px;min-width:0;padding:2px 8px">Trade Items</button><button class="w-btn" onclick="openWindow('settings')" style="font-size:10px;min-width:0;padding:2px 8px">Settings</button></div>
+    <div style="flex:1;overflow:auto"><div class="inv-icons" id="inv-grid"></div></div>
+  </div>
+  <div class="status-bar"><div class="status-cell" id="inv-status">0 items</div></div>
+  <div class="resize-handle"></div>
+</div>
+
+<div class="w-window hidden" id="win-messages" style="width:500px;left:100px;top:50px;z-index:10">
+  <div class="title-bar" id="tb-messages"><span class="title-bar-text"><img class="title-bar-icon" src="MessagesIcon.png"> Messages</span><div class="title-btns"><div class="title-btn" onclick="closeWindow('messages')">✕</div></div></div>
+  <div class="window-body" style="padding:4px;height:350px;overflow:auto" id="messages-body"></div>
+  <div class="status-bar" style="flex-wrap:nowrap;gap:4px"><div class="status-cell" id="msg-status">0</div><button class="w-btn" onclick="markAllMessagesRead()" style="min-width:0;padding:2px 6px;font-size:10px;flex-shrink:0">Mark Read</button><button class="w-btn" onclick="clearAllMessages()" style="min-width:0;padding:2px 6px;font-size:10px;flex-shrink:0;background:#800;color:#fff">Clear All</button></div>
+  <div class="resize-handle"></div>
+</div>
+
+<div class="w-window hidden" id="win-hangout" style="width:600px;left:60px;top:30px;z-index:10">
+  <div class="title-bar" id="tb-hangout"><span class="title-bar-text"><img class="title-bar-icon" src="MessagesIcon.png"> Hangout</span><div class="title-btns"><div class="title-btn" onclick="closeWindow('hangout')">✕</div></div></div>
+  <div class="window-body" style="padding:6px;display:flex;flex-direction:column;height:450px">
+    <div class="hangout-tabs"><div class="hangout-tab active" id="tab-global" onclick="switchHangoutTab('global')">Global Chat</div><div class="hangout-tab" id="tab-pv" onclick="switchHangoutTab('pv')">Private Chat</div></div>
+    <div id="hangout-global" style="display:flex;flex-direction:column;flex:1"><div class="hangout-chat-area" id="hangout-global-messages"></div><div class="hangout-input-area"><input class="w-input" id="hangout-global-input" placeholder="Type..." style="flex:1" onkeydown="if(event.key==='Enter')sendHangoutGlobal()"><button class="w-btn" onclick="sendHangoutGlobal()">Send</button></div></div>
+    <div id="hangout-pv" style="display:none;flex-direction:column;flex:1"><div class="pv-add-contact"><input class="w-input" id="pv-add-user" placeholder="Add user..." style="flex:1"><button class="w-btn" onclick="addPVContact()">Add</button></div><div class="pv-contact-list" id="pv-contacts"></div><div class="hangout-chat-area" id="hangout-pv-messages"><div style="color:#888;text-align:center;padding:20px;">Select contact</div></div><div class="hangout-input-area"><input class="w-input" id="hangout-pv-input" placeholder="Private message..." style="flex:1" onkeydown="if(event.key==='Enter')sendHangoutPV()" disabled><button class="w-btn" onclick="sendHangoutPV()" id="btn-pv-send" disabled>Send</button></div></div>
+  </div>
+  <div class="status-bar"><div class="status-cell" id="hangout-status">Global Chat</div></div>
+  <div class="resize-handle"></div>
+</div>
+
+<div class="w-window hidden" id="win-profile" style="width:550px;left:80px;top:40px;z-index:10">
+  <div class="title-bar" id="tb-profile"><span class="title-bar-text"><img class="title-bar-icon" src="ProfileIcon.png"> Search Profile</span><div class="title-btns"><div class="title-btn" onclick="closeWindow('profile')">✕</div></div></div>
+  <div class="window-body" style="padding:8px;height:450px;overflow:auto"><div style="display:flex;gap:6px;margin-bottom:8px"><input class="w-input" id="profile-search" placeholder="Username..." style="flex:1"><button class="w-btn" onclick="searchProfile()">Search</button></div><div id="profile-result"></div></div>
+  <div class="resize-handle"></div>
+</div>
+
+<div class="w-window hidden" id="win-settings" style="width:400px;left:150px;top:60px;z-index:10">
+  <div class="title-bar" id="tb-settings"><span class="title-bar-text"><img class="title-bar-icon" src="LoginIcon.png"> Settings</span><div class="title-btns"><div class="title-btn" onclick="closeWindow('settings')">✕</div></div></div>
+  <div class="window-body" style="padding:10px;height:300px;overflow:auto">
+    <div class="groupbox"><span class="groupbox-title">Profile Picture</span>
+      <div style="display:flex;align-items:center;gap:10px">
+        <img id="settings-profile-pic" class="profile-pic-medium" src="" style="background:#eee;" onerror="this.style.display='none'">
+        <div><input type="file" id="settings-pic-file" accept="image/*" style="display:none" onchange="uploadProfilePic()"><button class="w-btn" onclick="document.getElementById('settings-pic-file').click()">Choose Picture</button><div style="font-size:10px;color:#888;margin-top:3px">Max 1 MB. Square images work best.</div></div>
+      </div>
+      <div id="settings-pic-status" style="font-size:10px;color:green;margin-top:4px"></div>
+    </div>
+    <div class="groupbox" style="margin-top:8px"><span class="groupbox-title">Donate A$T</span>
+      <table class="form-table"><tr><td>To:</td><td><input class="w-input" id="donate-user" placeholder="Username"></td></tr><tr><td>Amount:</td><td><input class="w-input" type="number" id="donate-amount" min="1" max="10000" value="100"></td></tr></table>
+      <div style="margin-top:6px"><button class="w-btn" onclick="sendDonate()">Send Donation</button></div>
+      <div id="donate-result" style="font-size:10px;margin-top:4px"></div>
+      <div style="font-size:9px;color:#888;margin-top:2px">Limit: 5 donations per day</div>
+    </div>
+  </div>
+  <div class="resize-handle"></div>
+</div>
+
+<div class="w-window hidden" id="win-trades" style="width:650px;left:50px;top:30px;z-index:10">
+  <div class="title-bar" id="tb-trades"><span class="title-bar-text"><img class="title-bar-icon" src="ShopIcon.png"> Trades & Offers</span><div class="title-btns"><div class="title-btn" onclick="closeWindow('trades')">✕</div></div></div>
+  <div class="window-body" style="padding:8px;height:450px;overflow:auto">
+    <div class="hangout-tabs"><div class="hangout-tab active" id="tab-trades" onclick="switchTradeTab('trades')">My Trades</div><div class="hangout-tab" id="tab-offers" onclick="switchTradeTab('offers')">Offers</div><div class="hangout-tab" id="tab-newtrade" onclick="switchTradeTab('newtrade')">New Trade</div></div>
+    <div id="trade-panel-trades" style="display:none"><div id="my-trades-list"></div></div>
+    <div id="trade-panel-offers" style="display:none"><div id="my-offers-list"></div></div>
+    <div id="trade-panel-newtrade">
+      <table class="form-table"><tr><td>Trade with:</td><td><input class="w-input" id="trade-with-user" placeholder="Username"></td></tr></table>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <div style="flex:1"><b>Your items (click to select):</b><div class="trade-slot" id="trade-your-items"></div></div>
+        <div style="flex:1"><b>Their items:</b><div class="trade-slot" id="trade-their-items"><div style="color:#888">Select user first</div></div></div>
+      </div>
+      <div style="margin-top:8px"><b>Offer A$T for their item:</b><table class="form-table"><tr><td>Listing ID:</td><td><input class="w-input" id="offer-listing-id" placeholder="From marketplace"></td></tr><tr><td>Amount:</td><td><input class="w-input" type="number" id="offer-amount" min="1" value="100"></td></tr></table><button class="w-btn" onclick="sendOffer()" style="margin-top:4px">Send Offer</button></div>
+      <button class="w-btn" onclick="submitTrade()" style="margin-top:8px;background:#080;color:#fff">Send Trade Request</button>
+      <div id="trade-result" style="font-size:10px;margin-top:4px"></div>
+    </div>
+  </div>
+  <div class="resize-handle"></div>
+</div>
+
+<div class="w-window hidden" id="win-buy" style="width:360px;left:240px;top:150px;z-index:100">
+  <div class="title-bar" id="tb-buy"><span class="title-bar-text"><img class="title-bar-icon" src="ShopIcon.png"> Buy</span><div class="title-btns"><div class="title-btn" onclick="closeWindow('buy')">✕</div></div></div>
+  <div class="window-body" style="padding:12px" id="buy-body"></div>
+</div>
+
+<div class="w-window hidden" id="win-about" style="width:420px;left:180px;top:80px;z-index:10">
+  <div class="title-bar" id="tb-about"><span class="title-bar-text"><img class="title-bar-icon" src="ProfileIcon.png"> About AST</span><div class="title-btns"><div class="title-btn" onclick="closeWindow('about')">✕</div></div></div>
+  <div class="window-body" style="padding:14px;line-height:1.6;font-size:11px">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;border-bottom:1px solid var(--win-dark);padding-bottom:8px">
+      <span style="font-size:24px">👋</span>
+      <div><b style="font-size:13px">Hello everyone!</b><br><span style="color:#808080;font-size:10px">A message from the creator</span></div>
+    </div>
+    <p style="margin-bottom:8px">My name is <b>João Victor</b> <span style="display:inline-block;background:#6a0dad;color:#fff;font-size:9px;font-weight:bold;padding:1px 5px;border:1px solid #400080;vertical-align:middle;letter-spacing:0.5px">Fanished</span>. I created this website with nothing to do and ended up making it better than I imagined.</p>
+    <p style="margin-bottom:8px">Now we have rare items, accounts, a shop, global chat, trades, etc., but my intention was always a fictional shopping site, and it scaled to this size.</p>
+    <p style="margin-bottom:8px">I don't care if someone copies the site's source code; it just shows that the person liked the idea.</p>
+    <p style="margin-bottom:8px">I feel I can do much more than just this, but that's the future. For now, enjoy everything the site has to offer.</p>
+    <div style="margin-top:12px;padding:6px 8px;background:#000080;color:#fff;font-size:10px">
+      🏆 Global Ranking: <a href="https://advertise-stupid-things.pages.dev/ranking" target="_blank" style="color:#ff0;text-decoration:underline">advertise-stupid-things.pages.dev/ranking</a>
+    </div>
+    <div style="text-align:right;margin-top:10px"><button class="w-btn" onclick="closeWindow('about')">Close</button></div>
+  </div>
+</div>
+
+<!-- CALL WINDOW -->
+<div class="w-window hidden" id="win-call" style="width:320px;left:200px;top:120px;z-index:200">
+  <div class="title-bar" id="tb-call">
+    <span class="title-bar-text"><span class="title-bar-icon">📞</span> Voice Call — <span id="call-contact-name">...</span></span>
+    <div class="title-btns"><div class="title-btn" onclick="endCall()">✕</div></div>
+  </div>
+  <div class="window-body" style="padding:0;overflow:hidden;display:flex;flex-direction:column;height:200px">
+    <div class="call-body">
+      <div class="call-user">
+        <img class="call-avatar" id="call-my-avatar" src="" onerror="this.style.display='none'" style="display:flex;align-items:center;justify-content:center;font-size:28px;color:#888">
+        <div class="call-username" id="call-my-name">Me</div>
+      </div>
+      <div style="font-size:20px;color:#888">📞</div>
+      <div class="call-user">
+        <img class="call-avatar" id="call-their-avatar" src="" onerror="this.style.display='none'" style="display:flex;align-items:center;justify-content:center;font-size:28px;color:#888">
+        <div class="call-username" id="call-their-name">...</div>
+      </div>
+    </div>
+    <div class="call-controls">
+      <button class="call-btn" id="btn-mute-mic" onclick="toggleMuteMic()" title="Mute Microphone">🎤</button>
+      <button class="call-btn" id="btn-mute-call" onclick="toggleMuteCall()" title="Mute Call (deafen)">🔇</button>
+      <button class="call-btn end" onclick="endCall()" title="End Call">✕</button>
+    </div>
+    <div class="call-status" id="call-status">Ready</div>
+  </div>
+  <div class="resize-handle"></div>
+</div>
+<script>
+const SUPABASE_URL='https://elzrvuvdiwfazekkjjhi.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVsenJ2dXZkaXdmYXpla2tqamhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyMzg0NDMsImV4cCI6MjA5NjgxNDQ0M30.mzt8iA4iqlMX3aOkI8gK3sPLa99I1cyE3WfGLS-C93U';
+let SB=null,isPageVisible=true,pollInterval=null,hangoutPollInterval=null;
+
+async function initSupabase(){try{if(!window.supabase){await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s);});}SB=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);}catch(e){SB=null;}}
+function hashPass(p){let h=0;for(let i=0;i<p.length;i++)h=(Math.imul(31,h)+p.charCodeAt(i))|0;return h.toString(36);}
+
+const LOC_KEY='ast_local_v7',REMEMBER_KEY='ast_remember';
+function localDB(){try{return JSON.parse(localStorage.getItem(LOC_KEY))||{users:{},listings:[],inventory:{},messages:{},banned:{},globalMessages:[],globalGifts:[],hangoutGlobal:[],hangoutPV:{},trades:[],offers:[],donates:[],nextId:1};}catch(e){return{users:{},listings:[],inventory:{},messages:{},banned:{},globalMessages:[],globalGifts:[],hangoutGlobal:[],hangoutPV:{},trades:[],offers:[],donates:[],nextId:1};}}
+function saveLocal(db){try{localStorage.setItem(LOC_KEY,JSON.stringify(db));}catch(e){}}
+
+let app={user:null,listings:[],inventory:[],messages:[],selectedListingId:null,postImageFile:null,postImageDataUrl:null,windows:{},zTop:10,unreadMessages:0,globalMessages:[],globalGifts:[],seenPopups:new Set(),lastListingTimestamp:0,lastGlobalMsgTimestamp:0,lastGlobalGiftTimestamp:0,hangoutGlobal:[],hangoutPV:{},hangoutContacts:[],activePVContact:null,hangoutUnread:0,lastHangoutTimestamp:0,trades:[],offers:[],selectedTradeItems:[],selectedTradeUser:null,selectedTradeUserItems:[]};
+const CATEGORIES=[{id:'all',label:'All'},{id:'games',label:'Games'},{id:'animals',label:'Animals'},{id:'vehicles',label:'Vehicles'},{id:'food',label:'Food'},{id:'magic',label:'Magic'},{id:'digital',label:'Digital'},{id:'other',label:'Other'}];
+
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function adminBadge(a){return a?'<span class="admin-badge">ADM</span>':'';}
+function catLabel(id){return(CATEGORIES.find(c=>c.id===id)||{label:id}).label;}
+function timeAgo(ts){const d=(Date.now()-ts)/1000;if(d<60)return'now';if(d<3600)return Math.floor(d/60)+'m';if(d<86400)return Math.floor(d/3600)+'h';return Math.floor(d/86400)+'d';}
+function accountAge(ts){if(!ts)return'Unknown';const d=(Date.now()-new Date(ts).getTime())/86400000;return Math.floor(d)+' days';}
+
+function getRarity(dateCreated,manualRarity){if(manualRarity&&manualRarity!=='auto')return manualRarity;if(!dateCreated)return'common';const days=(Date.now()-new Date(dateCreated).getTime())/86400000;if(days>180)return'og';if(days>90)return'veryrare';if(days>30)return'rare';return'common';}
+function rarityBadge(rarity){const labels={common:'Common',rare:'Rare',veryrare:'Very Rare',og:'OG'};const colors={common:'rarity-common',rare:'rarity-rare',veryrare:'rarity-veryrare',og:'rarity-og'};return `<span class="rarity-badge ${colors[rarity]||'rarity-common'}">${labels[rarity]||'Common'}</span>`;}
+function rarityColor(rarity){const colors={common:'#4CAF50',rare:'#2196F3',veryrare:'#9C27B0',og:'#F44336'};return colors[rarity]||'#4CAF50';}
+
+function toast(icon,msg){const c=document.getElementById('toasts'),el=document.createElement('div');el.className='toast-notif';el.innerHTML=`<img class="t-icon" src="${esc(icon)}"><span>${esc(msg)}</span>`;c.appendChild(el);setTimeout(()=>el.remove(),2700);}
+function confetti(){const colors=['#000080','#c0c0c0','#008080','#4CAF50','#2196F3','#9C27B0','#F44336'];for(let i=0;i<20;i++){setTimeout(()=>{const el=document.createElement('div');el.style.cssText=`position:fixed;pointer-events:none;z-index:99999;left:${Math.random()*100}vw;top:-8px;background:${colors[Math.floor(Math.random()*colors.length)]};width:6px;height:6px;animation:cfFall 1s ease-in forwards`;document.body.appendChild(el);setTimeout(()=>el.remove(),1200);},i*30);}}
+
+function getProfilePic(username){if(SB)return null;const db=localDB();return db.users[username]?.profileImage||'';}
+function userPicHTML(username,sizeClass){const pic=getProfilePic(username);if(pic)return`<img class="${sizeClass||'profile-pic-mini'}" src="${esc(pic)}" onerror="this.style.display='none'">`;return'';}
+
+function loadSeenPopups(){try{const saved=localStorage.getItem('ast_seen_popups');if(saved){const data=JSON.parse(saved),now=Date.now(),filtered={};for(const[key,timestamp]of Object.entries(data)){if(now-timestamp<3600000){filtered[key]=timestamp;app.seenPopups.add(key);}}localStorage.setItem('ast_seen_popups',JSON.stringify(filtered));}}catch(e){}}
+function markPopupSeen(id){app.seenPopups.add(id);try{const saved=JSON.parse(localStorage.getItem('ast_seen_popups')||'{}');saved[id]=Date.now();const now=Date.now();for(const[key,timestamp]of Object.entries(saved)){if(now-timestamp>3600000)delete saved[key];}localStorage.setItem('ast_seen_popups',JSON.stringify(saved));}catch(e){}}
+
+function registerWindow(id){const el=document.getElementById('win-'+id);if(!el)return;app.windows[id]={el,minimized:false};const tb=document.getElementById('tb-'+id);if(tb)makeDraggable(el,tb);const rh=el.querySelector('.resize-handle');if(rh)makeResizable(el,rh);el.addEventListener('mousedown',()=>focusWindow(id));}
+function openWindow(id){if(!app.windows[id])registerWindow(id);const w=app.windows[id];w.el.classList.remove('hidden');w.minimized=false;focusWindow(id);updateTaskbar();if(id==='market'){buildCatSelect();renderMarketTable();updateWalletDisplay();}if(id==='inventory')renderInventory();if(id==='post')buildPostForm();if(id==='auth')switchTab('login');if(id==='messages'){renderMessages();markAllMessagesRead();}if(id==='hangout'){initHangout();}if(id==='settings')loadSettings();if(id==='trades'){loadTrades();switchTradeTab('newtrade');}}
+function closeWindow(id){if(!app.windows[id])return;app.windows[id].el.classList.add('hidden');app.windows[id].minimized=false;updateTaskbar();}
+function minimizeWindow(id){if(!app.windows[id])return;app.windows[id].el.classList.add('hidden');app.windows[id].minimized=true;updateTaskbar();}
+function focusWindow(id){app.zTop++;app.windows[id].el.style.zIndex=app.zTop;Object.keys(app.windows).forEach(k=>{const tb=document.getElementById('tb-'+k);if(tb)tb.classList.add('inactive');});const tb=document.getElementById('tb-'+id);if(tb)tb.classList.remove('inactive');}
+function updateTaskbar(){const bar=document.getElementById('taskbar-windows');bar.innerHTML='';Object.keys(app.windows).forEach(id=>{const w=app.windows[id];if(w.el.classList.contains('hidden')&&!w.minimized)return;const icons={market:'ShopIcon.png',inventory:'InventoryIcon.png',post:'PostadIcon.png',auth:'LoginIcon.png',buy:'ShopIcon.png',messages:'MessagesIcon.png',profile:'ProfileIcon.png',hangout:'MessagesIcon.png',settings:'LoginIcon.png',trades:'ShopIcon.png',about:'ProfileIcon.png',call:'MessagesIcon.png'};const labels={market:'Market',inventory:'Inventory',post:'Post',auth:'Login',buy:'Buy',messages:'Messages',profile:'Profile',hangout:'Hangout',settings:'Settings',trades:'Trades',about:'About',call:'Call'};const btn=document.createElement('button');btn.className='taskbar-btn'+(w.el.classList.contains('hidden')?'':' active');btn.innerHTML=`<img src="${icons[id]||'ShopIcon.png'}" style="width:14px;height:14px;vertical-align:middle"> ${labels[id]||id}`;btn.onclick=()=>{if(w.minimized||w.el.classList.contains('hidden'))openWindow(id);else minimizeWindow(id);};bar.appendChild(btn);});const mb=document.getElementById('messages-taskbar');const hb=document.getElementById('hangout-taskbar');if(app.user){mb.style.display='';mb.textContent=`Messages${app.unreadMessages>0?' ('+app.unreadMessages+')':''}`;if(app.unreadMessages>0)mb.classList.add('has-new');else mb.classList.remove('has-new');hb.style.display='';hb.textContent=`Hangout${app.hangoutUnread>0?' ('+app.hangoutUnread+')':''}`;if(app.hangoutUnread>0)hb.classList.add('has-new');else hb.classList.remove('has-new');}else{mb.style.display='none';hb.style.display='none';}}
+function makeDraggable(win,handle){let ox=0,oy=0,sx=0,sy=0;handle.addEventListener('mousedown',e=>{if(e.target.classList.contains('title-btn'))return;e.preventDefault();sx=e.clientX;sy=e.clientY;ox=win.offsetLeft;oy=win.offsetTop;function move(e){let nx=ox+(e.clientX-sx),ny=oy+(e.clientY-sy);nx=Math.max(0,Math.min(window.innerWidth-win.offsetWidth,nx));ny=Math.max(0,Math.min(window.innerHeight-28-win.offsetHeight,ny));win.style.left=nx+'px';win.style.top=ny+'px';}function up(){document.removeEventListener('mousemove',move);document.removeEventListener('mouseup',up);}document.addEventListener('mousemove',move);document.addEventListener('mouseup',up);});}
+function makeResizable(win,handle){handle.addEventListener('mousedown',e=>{e.preventDefault();const sx=e.clientX,sy=e.clientY,sw=win.offsetWidth,sh=win.offsetHeight;function move(e){const nw=Math.max(200,sw+e.clientX-sx);const nh=Math.max(120,sh+e.clientY-sy);win.style.width=nw+'px';win.style.height=nh+'px';const body=win.querySelector('.window-body');if(body){const usedH=win.querySelector('.title-bar')?.offsetHeight+win.querySelector('.menu-bar')?.offsetHeight+win.querySelector('.status-bar')?.offsetHeight+win.querySelector('.call-controls')?.offsetHeight+win.querySelector('.call-status')?.offsetHeight+4||24;body.style.height=(nh-usedH)+'px';body.style.maxHeight=(nh-usedH)+'px';}}function up(){document.removeEventListener('mousemove',move);document.removeEventListener('mouseup',up);}document.addEventListener('mousemove',move);document.addEventListener('mouseup',up);});}
+function updateClock(){const n=new Date();let h=n.getHours(),m=n.getMinutes();document.getElementById('clock').textContent=(h%12||12)+':'+String(m).padStart(2,'0')+' '+(h>=12?'PM':'AM');}
+setInterval(updateClock,10000);
+function toggleStartMenu(){document.getElementById('start-menu').classList.toggle('open');}
+function closeStartMenu(){document.getElementById('start-menu').classList.remove('open');}
+document.addEventListener('click',e=>{if(!e.target.closest('#start-menu')&&!e.target.closest('#start-btn'))closeStartMenu();});
+
+// =============================================
+// PROTEÇÃO ANTI-CÓPIA E ANTI-DEVTOOLS
+// =============================================
+(function(){"use strict";document.addEventListener('keydown',function(e){if(e.key==='F12'||e.keyCode===123||(e.ctrlKey&&e.shiftKey&&(e.key==='I'||e.key==='i'||e.keyCode===73))||(e.ctrlKey&&e.shiftKey&&(e.key==='J'||e.key==='j'||e.keyCode===74))||(e.ctrlKey&&(e.key==='U'||e.key==='u'||e.keyCode===85))||(e.ctrlKey&&(e.key==='S'||e.key==='s'||e.keyCode===83))||(e.ctrlKey&&e.shiftKey&&(e.key==='C'||e.key==='c'||e.keyCode===67))||(e.ctrlKey&&(e.key==='P'||e.key==='p'||e.keyCode===80))){e.preventDefault();e.stopPropagation();return false;}});document.addEventListener('contextmenu',function(e){e.preventDefault();e.stopPropagation();return false;});document.addEventListener('dragstart',function(e){e.preventDefault();return false;});document.addEventListener('selectstart',function(e){if(e.target.tagName!=='INPUT'&&e.target.tagName!=='TEXTAREA'){e.preventDefault();return false;}});var devToolsInterval=setInterval(function(){var t=160;if(window.outerWidth-window.innerWidth>t||window.outerHeight-window.innerHeight>t){document.body.innerHTML='<div style="position:fixed;inset:0;background:#000;color:#f00;display:flex;align-items:center;justify-content:center;font-family:monospace;z-index:999999;text-align:center;flex-direction:column;gap:20px"><div style="font-size:48px">🚫</div><div style="font-size:24px;font-weight:bold">DevTools Detected!</div><div style="font-size:14px;color:#888">Page blocked for security.</div></div>';clearInterval(devToolsInterval);throw new Error("DevTools detected");}},1000);var ef=function(){};console.log=ef;console.warn=ef;console.error=ef;console.clear=function(){};})();
+
+function previewImage(){const f=document.getElementById('img-file').files[0];if(!f)return;if(f.size>2*1024*1024)return;app.postImageFile=f;const r=new FileReader();r.onload=function(e){app.postImageDataUrl=e.target.result;document.getElementById('img-preview').src=e.target.result;document.getElementById('img-preview').style.display='';};r.readAsDataURL(f);}
+function clearImage(){app.postImageFile=null;app.postImageDataUrl=null;document.getElementById('img-file').value='';const p=document.getElementById('img-preview');p.src='';p.style.display='flex';p.style.alignItems='center';p.style.justifyContent='center';}
+async function uploadImageToStorage(file){if(!SB||!file)return null;const ext=file.name.split('.').pop()||'jpg';const n=`${Date.now()}_${Math.random().toString(36).substring(2,8)}.${ext}`;const{data,error}=await SB.storage.from('ad-images').upload(n,file,{cacheControl:'3600',upsert:false});if(error)return null;const{data:{publicUrl}}=SB.storage.from('ad-images').getPublicUrl(n);return publicUrl;}
+
+function loadSettings(){if(!app.user)return;const pic=getProfilePic(app.user.username);const preview=document.getElementById('settings-profile-pic');if(pic){preview.src=pic;preview.style.display='';}else{preview.style.display='none';}}
+async function uploadProfilePic(){if(!app.user)return;const file=document.getElementById('settings-pic-file').files[0];if(!file)return;if(file.size>1*1024*1024){document.getElementById('settings-pic-status').textContent='File too large! Max 1 MB.';return;}let url='';if(SB){url=await uploadImageToStorage(file);}if(!url){const reader=new FileReader();reader.onload=function(e){url=e.target.result;};reader.readAsDataURL(file);await new Promise(r=>setTimeout(r,500));}if(!url){document.getElementById('settings-pic-status').textContent='Upload failed.';return;}if(SB){await SB.from('ast_users').update({profile_image:url}).eq('username',app.user.username);}else{const db=localDB();if(db.users[app.user.username]){db.users[app.user.username].profileImage=url;saveLocal(db);}}document.getElementById('settings-profile-pic').src=url;document.getElementById('settings-profile-pic').style.display='';document.getElementById('settings-pic-status').textContent='Profile picture updated!';toast('LoginIcon.png','Profile picture updated!');}
+
+async function sendDonate(){if(!app.user)return;const to=document.getElementById('donate-user').value.trim();const amount=parseInt(document.getElementById('donate-amount').value);const result=document.getElementById('donate-result');if(!to||!amount||amount<1){result.textContent='Fill all fields.';return;}if(to===app.user.username){result.textContent='Cannot donate to yourself.';return;}if(amount>app.user.wallet){result.textContent='Not enough A$T.';return;}const today=new Date().toDateString();if(app.user.lastDonateDate===today&&app.user.dailyDonates>=5){result.textContent='Daily limit of 5 donations reached.';return;}if(SB){const{data:recipient}=await SB.from('ast_users').select('*').eq('username',to).single();if(!recipient){result.textContent='User not found.';return;}await SB.from('ast_users').update({wallet:app.user.wallet-amount,daily_donates:(app.user.dailyDonates||0)+1,last_donate_date:today}).eq('username',app.user.username);await SB.from('ast_users').update({wallet:(recipient.wallet||0)+amount}).eq('username',to);await SB.from('ast_donates').insert({from_user:app.user.username,to_user:to,amount});await SB.from('ast_messages').insert({username:to,icon:'LoginIcon.png',content:`${app.user.username} donated ${amount.toLocaleString()} A$T to you!`,type:'donate',date:new Date().toISOString(),read:false});}else{const db=localDB();if(!db.users[to]){result.textContent='User not found.';return;}db.users[app.user.username].wallet-=amount;db.users[app.user.username].dailyDonates=(db.users[app.user.username].dailyDonates||0)+1;db.users[app.user.username].lastDonateDate=today;db.users[to].wallet=(db.users[to].wallet||0)+amount;if(!db.donates)db.donates=[];db.donates.push({from_user:app.user.username,to_user:to,amount,created_at:new Date().toISOString()});if(!db.messages[to])db.messages[to]=[];db.messages[to].push({username:to,icon:'LoginIcon.png',content:`${app.user.username} donated ${amount.toLocaleString()} A$T to you!`,type:'donate',date:new Date().toISOString(),read:false});saveLocal(db);}app.user.wallet-=amount;app.user.dailyDonates=(app.user.dailyDonates||0)+1;app.user.lastDonateDate=today;updateWalletDisplay();result.textContent=`Sent ${amount.toLocaleString()} A$T to ${to}!`;result.style.color='green';toast('LoginIcon.png',`Donated ${amount.toLocaleString()} A$T!`);setTimeout(()=>{result.textContent='';},3000);}
+
+function switchTab(tab){document.getElementById('auth-login-panel').style.display=tab==='login'?'':'none';document.getElementById('auth-reg-panel').style.display=tab==='register'?'':'none';}
+async function doLogin(){const u=document.getElementById('login-user').value.trim(),p=document.getElementById('login-pass').value,err=document.getElementById('login-err');err.style.display='none';if(!u||!p){err.textContent='Fill all fields.';err.style.display='block';return;}const ph=hashPass(p);const ban=await getBanInfo(u);if(ban?.banned){if(ban.permanent)showBan('Permanently banned.');else if(ban.expires&&new Date(ban.expires)>new Date())showBan(`Ban expires in ${timeUntil(new Date(ban.expires))}.`);return;}let ud=null;if(SB){const{data,error}=await SB.from('ast_users').select('*').eq('username',u).single();if(error||!data){err.textContent='Not found.';err.style.display='block';return;}if(data.pass_hash!==ph){err.textContent='Wrong password.';err.style.display='block';return;}ud={username:data.username,wallet:data.wallet,lastBonus:data.last_bonus,isAdmin:data.is_admin||false,createdAt:data.created_at_profile,profileImage:data.profile_image||'',dailyDonates:data.daily_donates||0,lastDonateDate:data.last_donate_date||''};}else{const db=localDB();if(!db.users[u]){err.textContent='Not found.';err.style.display='block';return;}if(db.users[u].passHash!==ph){err.textContent='Wrong password.';err.style.display='block';return;}ud={username:u,wallet:db.users[u].wallet,lastBonus:db.users[u].lastBonus||'',isAdmin:db.users[u].isAdmin||false,createdAt:db.users[u].createdAt,profileImage:db.users[u].profileImage||'',dailyDonates:db.users[u].dailyDonates||0,lastDonateDate:db.users[u].lastDonateDate||''};}if(document.getElementById('remember-me').checked)localStorage.setItem(REMEMBER_KEY,JSON.stringify({username:u,passHash:ph}));app.user=ud;closeWindow('auth');onLogin();toast('LoginIcon.png',`Welcome, ${u}!`);}
+async function doRegister(){const u=document.getElementById('reg-user').value.trim(),p=document.getElementById('reg-pass').value,p2=document.getElementById('reg-pass2').value,err=document.getElementById('reg-err');err.style.display='none';if(!u||!p){err.textContent='Fill all fields.';err.style.display='block';return;}if(u.length<3||p.length<3){err.textContent='Min 3 chars.';err.style.display='block';return;}if(p!==p2){err.textContent='Passwords dont match.';err.style.display='block';return;}const ph=hashPass(p);const now=new Date().toISOString();if(SB){const{data:ex}=await SB.from('ast_users').select('username').eq('username',u).single();if(ex){err.textContent='Taken.';err.style.display='block';return;}await SB.from('ast_users').insert({username:u,pass_hash:ph,wallet:200,last_bonus:'',is_admin:false,created_at_profile:now,profile_image:'',daily_donates:0,last_donate_date:''});}else{const db=localDB();if(db.users[u]){err.textContent='Taken.';err.style.display='block';return;}db.users[u]={passHash:ph,wallet:200,lastBonus:'',isAdmin:false,createdAt:now,profileImage:'',dailyDonates:0,lastDonateDate:''};saveLocal(db);}app.user={username:u,wallet:200,lastBonus:'',isAdmin:false,createdAt:now,profileImage:'',dailyDonates:0,lastDonateDate:''};closeWindow('auth');onLogin();confetti();toast('LoginIcon.png','Account created!');}
+function onLogin(){document.getElementById('wallet-taskbar').style.display='';document.getElementById('messages-taskbar').style.display='';document.getElementById('hangout-taskbar').style.display='';document.getElementById('smi-logout').style.display='';document.getElementById('smi-login').style.display='none';updateWalletDisplay();loadMessages();loadHangoutContacts();openWindow('market');loadInitialListings().then(()=>{startLivePolling();startHangoutPolling();});}
+async function loadInitialListings(){if(!SB)return;try{const{data}=await Promise.race([SB.from('ast_listings').select('*').order('created_at',{ascending:false}).limit(50),new Promise(r=>setTimeout(()=>r({data:null}),4000))]);if(data?.length){const sellers=[...new Set(data.map(l=>l.seller))];let am={};try{const{data:users}=await Promise.race([SB.from('ast_users').select('username,is_admin,profile_image').in('username',sellers),new Promise(r=>setTimeout(()=>r({data:null}),2000))]);(users||[]).forEach(u=>{am[u.username]=u;});}catch(e){}app.listings=data.map(r=>({id:r.id,title:r.title,desc:r.description,image_url:r.image_url||'',category:r.category,price:r.price,seller:r.seller,sellerIsAdmin:(am[r.seller]||{}).is_admin||false,date:new Date(r.created_at).getTime(),rarity:r.rarity||getRarity(r.created_at),createdAt:r.created_at}));app.lastListingTimestamp=Date.now();requestAnimationFrame(()=>renderMarketTable());}}catch(e){}}
+function doLogout(){localStorage.removeItem(REMEMBER_KEY);stopLivePolling();stopHangoutPolling();app.user=null;app.listings=[];app.inventory=[];app.messages=[];app.unreadMessages=0;app.hangoutUnread=0;app.hangoutGlobal=[];app.hangoutPV={};app.hangoutContacts=[];app.activePVContact=null;app.selectedTradeItems=[];document.getElementById('desktop-popups').innerHTML='';['market','inventory','post','buy','messages','hangout','profile','settings','trades','call'].forEach(closeWindow);document.getElementById('wallet-taskbar').style.display='none';document.getElementById('messages-taskbar').style.display='none';document.getElementById('hangout-taskbar').style.display='none';document.getElementById('smi-logout').style.display='none';document.getElementById('smi-login').style.display='';openWindow('auth');}
+async function getBanInfo(u){if(SB){const{data}=await SB.from('ast_bans').select('*').eq('username',u).order('created_at',{ascending:false}).limit(1);if(data?.length){const b=data[0];if(b.permanent)return{banned:true,permanent:true};if(b.expires&&new Date(b.expires)>new Date())return{banned:true,expires:b.expires};}}else{const db=localDB();const b=db.banned?.[u];if(b){if(b.permanent)return{banned:true,permanent:true};if(b.expires&&new Date(b.expires)>new Date())return{banned:true,expires:b.expires};}}return null;}
+function showBan(msg){document.getElementById('ban-reason').textContent=msg;document.getElementById('ban-overlay').style.display='flex';}
+function timeUntil(d){const diff=d-new Date();return `${Math.floor(diff/86400000)}d ${Math.floor((diff%86400000)/3600000)}h`;}
+async function tryAutoLogin(){const s=localStorage.getItem(REMEMBER_KEY);if(!s)return;try{const{username,passHash}=JSON.parse(s);const ban=await getBanInfo(username);if(ban?.banned)return;if(SB){const{data}=await Promise.race([SB.from('ast_users').select('*').eq('username',username).single(),new Promise(r=>setTimeout(()=>r({data:null}),2000))]);if(data&&data.pass_hash===passHash)app.user={username:data.username,wallet:data.wallet,lastBonus:data.last_bonus,isAdmin:data.is_admin||false,createdAt:data.created_at_profile,profileImage:data.profile_image||'',dailyDonates:data.daily_donates||0,lastDonateDate:data.last_donate_date||''};}else{const db=localDB();if(db.users[username]?.passHash===passHash)app.user={username,wallet:db.users[username].wallet,lastBonus:db.users[username].lastBonus||'',isAdmin:db.users[username].isAdmin||false,createdAt:db.users[username].createdAt,profileImage:db.users[username].profileImage||'',dailyDonates:db.users[username].dailyDonates||0,lastDonateDate:db.users[username].lastDonateDate||''};}if(app.user)onLogin();}catch(e){}}
+
+async function claimBonus(){if(!app.user){toast('LoginIcon.png','Log in first!');return;}const today=new Date().toDateString();if(app.user.lastBonus===today){toast('LoginIcon.png','Already claimed today!');return;}app.user.wallet+=200;app.user.lastBonus=today;await saveUserWallet();updateWalletDisplay();confetti();toast('LoginIcon.png','+200 A$T!');}
+async function saveUserWallet(){if(!app.user)return;if(SB)await SB.from('ast_users').update({wallet:app.user.wallet,last_bonus:app.user.lastBonus}).eq('username',app.user.username);else{const db=localDB();if(db.users[app.user.username]){db.users[app.user.username].wallet=app.user.wallet;db.users[app.user.username].lastBonus=app.user.lastBonus;saveLocal(db);}}}
+function updateWalletDisplay(){if(!app.user)return;const w=app.user.wallet.toLocaleString();document.getElementById('wallet-taskbar').textContent=w+' A$T';const mw=document.getElementById('mkt-wallet');if(mw)mw.textContent='Wallet: '+w+' A$T';}
+
+async function transferMoneyToSeller(sellerUsername,amount){if(SB){const{data:seller,error}=await SB.from('ast_users').select('*').eq('username',sellerUsername).single();if(!error&&seller){await SB.from('ast_users').update({wallet:(seller.wallet||0)+amount}).eq('id',seller.id);}}else{const db=localDB();if(db.users[sellerUsername]){db.users[sellerUsername].wallet=(db.users[sellerUsername].wallet||0)+amount;saveLocal(db);}}}
+
+async function claimGlobalGift(gid){if(!app.user)return;if(SB){const{data:g}=await SB.from('ast_global_gifts').select('*').eq('id',gid).single();if(!g||g.claimed)return;await SB.from('ast_global_gifts').update({claimed:true,claimed_by:app.user.username}).eq('id',gid);await SB.from('ast_inventory').insert({owner:app.user.username,title:g.title,description:g.description||'',image_url:g.image_url||'',category:'other',original_price:g.price||0,rarity:'common',created_at_item:new Date().toISOString()});}else{const db=localDB();const g=(db.globalGifts||[]).find(x=>x.id==gid);if(!g||g.claimed)return;g.claimed=true;g.claimed_by=app.user.username;if(!db.inventory[app.user.username])db.inventory[app.user.username]=[];db.inventory[app.user.username].push({...g,boughtAt:Date.now(),rarity:'common',created_at_item:new Date().toISOString()});saveLocal(db);}toast('InventoryIcon.png','Gift claimed!');const popup=document.getElementById('popup-globalgift-'+gid);if(popup){popup.querySelector('button')?.remove();popup.querySelector('.popup-card')?.classList.remove('gift-popup');}}
+
+function initHangout(){if(!app.user)return;loadHangoutContacts();renderHangoutGlobal();renderPVContacts();switchHangoutTab('global');markHangoutRead();}
+function switchHangoutTab(tab){document.getElementById('hangout-global').style.display=tab==='global'?'flex':'none';document.getElementById('hangout-pv').style.display=tab==='pv'?'flex':'none';document.getElementById('tab-global').classList.toggle('active',tab==='global');document.getElementById('tab-pv').classList.toggle('active',tab==='pv');document.getElementById('hangout-status').textContent=tab==='global'?'Global Chat':'Private Chat';if(tab==='pv'){renderPVContacts();loadPVMessages();}if(tab==='global')markHangoutRead();}
+async function sendHangoutGlobal(){if(!app.user)return;const input=document.getElementById('hangout-global-input');const msg=input.value.trim();if(!msg)return;const hangMsg={username:app.user.username,content:msg,date:new Date().toISOString()};if(SB)await SB.from('ast_hangout_global').insert(hangMsg);else{const db=localDB();db.hangoutGlobal.push({...hangMsg,id:db.nextId++});saveLocal(db);}input.value='';renderHangoutGlobal();}
+function renderHangoutGlobal(){const area=document.getElementById('hangout-global-messages');const msgs=app.hangoutGlobal.slice(-50);area.innerHTML=msgs.length?msgs.map(m=>{const d=new Date(m.date);return`<div class="hangout-msg global">${userPicHTML(m.username,'ho-pic')}<div class="ho-body"><span class="ho-user">${esc(m.username)}</span><span class="ho-time">${d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span><br><span class="ho-text">${esc(m.content)}</span></div></div>`;}).join(''):'<div style="color:#888;text-align:center;padding:20px;">No messages yet.</div>';area.scrollTop=area.scrollHeight;}
+async function addPVContact(){if(!app.user)return;const user=document.getElementById('pv-add-user').value.trim();if(!user||user===app.user.username)return;if(app.hangoutContacts.includes(user))return;if(SB){const{data}=await SB.from('ast_users').select('username').eq('username',user).single();if(!data){toast('LoginIcon.png','User not found.');return;}}else{const db=localDB();if(!db.users[user]){toast('LoginIcon.png','User not found.');return;}}app.hangoutContacts.push(user);saveHangoutContacts();document.getElementById('pv-add-user').value='';renderPVContacts();toast('MessagesIcon.png',`${user} added!`);}
+function loadHangoutContacts(){try{app.hangoutContacts=JSON.parse(localStorage.getItem('ast_hangout_contacts_'+app.user.username)||'[]');}catch(e){app.hangoutContacts=[];}}
+function saveHangoutContacts(){try{localStorage.setItem('ast_hangout_contacts_'+app.user.username,JSON.stringify(app.hangoutContacts));}catch(e){}}
+function renderPVContacts(){const list=document.getElementById('pv-contacts');list.innerHTML=app.hangoutContacts.map(c=>`<span class="pv-contact${c===app.activePVContact?' active':''}" onclick="selectPVContact('${esc(c)}')">${userPicHTML(c,'profile-pic-mini')} ${esc(c)} <button class="w-btn" style="padding:1px 4px;font-size:9px;min-width:0;margin-left:4px" onclick="event.stopPropagation();startCall('${esc(c)}')" title="Voice Call">📞</button></span>`).join('');}
+function selectPVContact(username){app.activePVContact=username;renderPVContacts();loadPVMessages();document.getElementById('hangout-pv-input').disabled=false;document.getElementById('btn-pv-send').disabled=false;document.getElementById('hangout-pv-input').focus();}
+async function loadPVMessages(){if(!app.activePVContact){document.getElementById('hangout-pv-messages').innerHTML='<div style="color:#888;text-align:center;padding:20px;">Select contact</div>';return;}const key=[app.user.username,app.activePVContact].sort().join('_');let msgs=[];if(SB){const{data}=await SB.from('ast_hangout_pv').select('*').eq('chat_key',key).order('date',{ascending:true}).limit(100);msgs=data||[];}else{const db=localDB();msgs=(db.hangoutPV[key]||[]).slice(-100);}const area=document.getElementById('hangout-pv-messages');area.innerHTML=msgs.length?msgs.map(m=>{const d=new Date(m.date);return`<div class="hangout-msg private">${userPicHTML(m.username,'ho-pic')}<div class="ho-body"><span class="ho-user">${esc(m.username)}</span><span class="ho-time">${d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span><br><span class="ho-text">${esc(m.content)}</span></div></div>`;}).join(''):'<div style="color:#888;text-align:center;padding:20px;">Start chatting!</div>';area.scrollTop=area.scrollHeight;}
+async function sendHangoutPV(){if(!app.user||!app.activePVContact)return;const input=document.getElementById('hangout-pv-input');const msg=input.value.trim();if(!msg)return;const key=[app.user.username,app.activePVContact].sort().join('_');const pvMsg={chat_key:key,username:app.user.username,to_user:app.activePVContact,content:msg,date:new Date().toISOString()};if(SB)await SB.from('ast_hangout_pv').insert(pvMsg);else{const db=localDB();if(!db.hangoutPV[key])db.hangoutPV[key]=[];db.hangoutPV[key].push({...pvMsg,id:db.nextId++});saveLocal(db);}input.value='';loadPVMessages();}
+function markHangoutRead(){app.hangoutUnread=0;updateTaskbar();}
+
+async function hangoutPoll(){if(!SB||!app.user)return;const now=Date.now();const ts=new Date(app.lastHangoutTimestamp||now-30000).toISOString();try{const{data:globalMsgs}=await SB.from('ast_hangout_global').select('*').gt('date',ts).order('date',{ascending:true}).limit(50);if(globalMsgs?.length){for(const m of globalMsgs){if(!app.hangoutGlobal.find(x=>x.id===m.id))app.hangoutGlobal.push(m);}if(document.getElementById('hangout-global').style.display!=='none')renderHangoutGlobal();if(!document.getElementById('win-hangout').classList.contains('hidden')&&document.getElementById('tab-global').classList.contains('active'))markHangoutRead();else app.hangoutUnread+=globalMsgs.length;}if(app.hangoutContacts.length){const keys=app.hangoutContacts.map(c=>[app.user.username,c].sort().join('_'));const{data:pvMsgs}=await SB.from('ast_hangout_pv').select('*').in('chat_key',keys).gt('date',ts).order('date',{ascending:true}).limit(50);if(pvMsgs?.length){for(const m of pvMsgs){const key=m.chat_key;if(!app.hangoutPV[key])app.hangoutPV[key]=[];if(!app.hangoutPV[key].find(x=>x.id===m.id))app.hangoutPV[key].push(m);}if(app.activePVContact&&document.getElementById('hangout-pv').style.display!=='none')loadPVMessages();}}app.lastHangoutTimestamp=now;updateTaskbar();}catch(e){}}
+function startHangoutPolling(){if(hangoutPollInterval)clearInterval(hangoutPollInterval);hangoutPoll();hangoutPollInterval=setInterval(()=>{if(isPageVisible)hangoutPoll();},5000);}
+function stopHangoutPolling(){if(hangoutPollInterval){clearInterval(hangoutPollInterval);hangoutPollInterval=null;}}
+
+async function livePoll(){if(!SB||!app.user)return;const now=Date.now();const ts=new Date(Math.max(app.lastListingTimestamp,app.lastGlobalMsgTimestamp,app.lastGlobalGiftTimestamp,now-30000)).toISOString();try{const[listRes,msgRes,giftRes]=await Promise.allSettled([SB.from('ast_listings').select('*').gt('created_at',ts).order('created_at',{ascending:false}).limit(10),SB.from('ast_global_messages').select('*').gt('created_at',ts).order('created_at',{ascending:false}).limit(3),SB.from('ast_global_gifts').select('*').gt('created_at',ts).order('created_at',{ascending:false}).limit(3)]);if(listRes.status==='fulfilled'&&listRes.value.data?.length){const nl=listRes.value.data;const sellers=[...new Set(nl.map(l=>l.seller))];let am={};try{const{data:users}=await Promise.race([SB.from('ast_users').select('username,is_admin').in('username',sellers),new Promise(r=>setTimeout(()=>r({data:null}),1500))]);(users||[]).forEach(u=>am[u.username]=u.is_admin);}catch(e){}let ac=0;for(const l of nl){if(!app.listings.find(x=>x.id===l.id)){const item={id:l.id,title:l.title,desc:l.description,image_url:l.image_url||'',category:l.category,price:l.price,seller:l.seller,sellerIsAdmin:am[l.seller]||false,date:new Date(l.created_at).getTime(),rarity:l.rarity||getRarity(l.created_at),createdAt:l.created_at};app.listings.unshift(item);if(app.user&&item.seller!==app.user.username&&ac<1){spawnDesktopPopup(item,'listing');ac++;}}}if(ac>0)requestAnimationFrame(()=>renderMarketTable());}if(msgRes.status==='fulfilled'&&msgRes.value.data?.length){for(const m of msgRes.value.data){const pid='popup-globalmsg-'+m.id;if(!app.seenPopups.has(pid)){spawnDesktopPopup(m,'globalmsg');}}}if(giftRes.status==='fulfilled'&&giftRes.value.data?.length){for(const g of giftRes.value.data){const pid='popup-globalgift-'+g.id;if(!app.seenPopups.has(pid)){spawnDesktopPopup(g,'globalgift');}if(!app.globalGifts.find(x=>x.id===g.id))app.globalGifts.unshift(g);}}app.lastListingTimestamp=app.lastGlobalMsgTimestamp=app.lastGlobalGiftTimestamp=now;}catch(e){}if(app.user){try{const{data}=await Promise.race([SB.from('ast_messages').select('*').eq('username',app.user.username).eq('read',false).limit(5),new Promise(r=>setTimeout(()=>r({data:null}),1500))]);if(data?.length){const oldRead=app.messages.filter(m=>m.read);app.messages=[...data,...oldRead];app.unreadMessages=data.length;requestAnimationFrame(()=>updateTaskbar());}}catch(e){}}}
+function startLivePolling(){if(pollInterval)clearInterval(pollInterval);setTimeout(()=>{livePoll();pollInterval=setInterval(()=>{if(isPageVisible)livePoll();},10000);},5000);}
+function stopLivePolling(){if(pollInterval){clearInterval(pollInterval);pollInterval=null;}}
+document.addEventListener('visibilitychange',()=>{isPageVisible=!document.hidden;if(isPageVisible&&pollInterval)livePoll();});
+
+function spawnDesktopPopup(item,type){const container=document.getElementById('desktop-popups');const id='popup-'+type+'-'+(item.id||Date.now());if(app.seenPopups.has(id))return;const existing=document.getElementById(id);if(existing)existing.remove();const cur=container.querySelectorAll('.desktop-popup:not(.fading)');if(cur.length>=3){cur[0].classList.add('fading');setTimeout(()=>cur[0].remove(),300);}const popup=document.createElement('div');popup.className='desktop-popup';popup.id=id;popup.style.left=(60+Math.random()*(window.innerWidth-260))+'px';popup.style.top=(40+Math.random()*(window.innerHeight-320))+'px';let h='';if(type==='listing'){const img=item.image_url?`<img src="${esc(item.image_url)}">`:'<div style="width:48px;height:48px;background:#eee;margin:0 auto;line-height:48px;font-size:20px">📦</div>';h=`<div class="popup-card"><div style="font-size:9px;color:#888">NEW!</div>${img}<div class="popup-title">${esc(item.title)}</div><div class="popup-price" style="color:${rarityColor(item.rarity||'common')}">${(item.price||0).toLocaleString()} A$T</div><div class="popup-seller">by ${esc(item.seller)}</div><button class="w-btn" style="margin-top:4px;padding:2px 10px;font-size:10px;min-width:0" onclick="event.stopPropagation();openBuyDialog('${item.id}')">Buy</button></div>`;}else if(type==='globalgift'){h=`<div class="popup-card gift-popup"><div style="font-size:10px;color:#f00;font-weight:bold">GIFT!</div><div style="font-size:24px">🎁</div><div class="popup-title">${esc(item.title)}</div><div class="popup-price">${(item.price||0).toLocaleString()} A$T</div>${item.claimed?'<div style="color:#888;font-size:9px">Claimed</div>':`<button class="w-btn" style="margin-top:4px;padding:2px 10px;font-size:10px;min-width:0;background:#f00;color:#fff" onclick="event.stopPropagation();claimGlobalGift('${item.id}')">Claim!</button>`}</div>`;}else if(type==='globalmsg'){h=`<div class="popup-card global-msg-popup"><div style="font-size:10px;color:#00f;font-weight:bold">ADMIN</div><div style="font-size:11px">${esc(item.content)}</div><div class="popup-seller">— ${esc(item.created_by||'Admin')}</div></div>`;}popup.innerHTML=h;popup.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')return;openWindow('market');});container.appendChild(popup);markPopupSeen(id);setTimeout(()=>{if(popup.parentNode){popup.classList.add('fading');setTimeout(()=>{if(popup.parentNode)popup.remove();},300);}},20000);}
+
+function buildCatSelect(){const sel=document.getElementById('mkt-cat');if(sel?.options.length>1)return;CATEGORIES.filter(c=>c.id!=='all').forEach(c=>sel.innerHTML+=`<option value="${c.id}">${c.label}</option>`);}
+function getFilteredListings(){const q=(document.getElementById('mkt-search')?.value||'').toLowerCase(),cat=document.getElementById('mkt-cat')?.value||'all',sort=document.getElementById('mkt-sort')?.value||'newest';let list=[...app.listings];if(cat!=='all')list=list.filter(l=>l.category===cat);if(q)list=list.filter(l=>l.title.toLowerCase().includes(q)||(l.desc||'').toLowerCase().includes(q));if(sort==='cheap')list.sort((a,b)=>a.price-b.price);else if(sort==='expensive')list.sort((a,b)=>b.price-a.price);else list.sort((a,b)=>b.date-a.date);return list;}
+function renderMarketTable(){const tbody=document.getElementById('market-tbody'),list=getFilteredListings();document.getElementById('mkt-status').textContent=list.length+' items — LIVE';tbody.innerHTML='';if(!list.length){tbody.innerHTML='<tr><td colspan="6" style="text-align:center;padding:20px;color:#888">No listings.</td></tr>';return;}for(const item of list){const tr=document.createElement('tr');const rarity=item.rarity||getRarity(item.createdAt);tr.innerHTML=`<td class="col-img">${item.image_url?`<img class="market-thumb" src="${esc(item.image_url)}">`:'--'}</td><td>${esc(item.title)}</td><td>${rarityBadge(rarity)}</td><td class="col-price" style="color:${rarityColor(rarity)}">${item.price.toLocaleString()} A$T</td><td>${userPicHTML(item.seller,'profile-pic-mini')} ${esc(item.seller)}${adminBadge(item.sellerIsAdmin)}</td><td>${timeAgo(item.date)}</td>`;tr.addEventListener('click',()=>{document.querySelectorAll('#market-tbody tr').forEach(r=>r.classList.remove('selected'));tr.classList.add('selected');app.selectedListingId=item.id;showDetail(item);});tr.addEventListener('dblclick',()=>openBuyDialog(item.id));tbody.appendChild(tr);}}
+function showDetail(item){const d=document.getElementById('mkt-detail');d.style.display='';const rarity=item.rarity||getRarity(item.createdAt);d.innerHTML=`<div style="display:flex;align-items:center;gap:8px">${item.image_url?`<img src="${esc(item.image_url)}" style="max-width:100px;max-height:100px;border:2px solid var(--win-btn-sh)">`:''}<div><b>${esc(item.title)}</b> ${rarityBadge(rarity)}<br><span style="font-size:10px">${esc(item.desc||'')}</span><br>Seller: ${userPicHTML(item.seller,'profile-pic-mini')} ${esc(item.seller)}${adminBadge(item.sellerIsAdmin)}</div><div style="margin-left:auto"><b style="color:${rarityColor(rarity)}">${item.price.toLocaleString()} A$T</b><br><button class="w-btn" onclick="openBuyDialog('${item.id}')">Buy</button> <button class="w-btn" onclick="sendOfferFor('${item.id}')">Offer</button></div></div>`;}
+
+function openBuyDialog(id){if(!app.user){toast('LoginIcon.png','Log in!');openWindow('auth');return;}const item=app.listings.find(l=>l.id==id);if(!item||item.seller===app.user.username)return;const can=app.user.wallet>=item.price;const rarity=item.rarity||getRarity(item.createdAt);document.getElementById('buy-body').innerHTML=`<div style="display:flex;gap:10px;margin-bottom:10px">${item.image_url?`<img src="${esc(item.image_url)}" style="max-width:70px;max-height:70px;border:2px solid var(--win-btn-sh)">`:''}<div><b>${esc(item.title)}</b> ${rarityBadge(rarity)}<br><span style="font-size:10px">${esc(item.desc||'')}</span></div></div><table style="width:100%;font-size:11px;margin-bottom:10px"><tr><td>Price</td><td style="color:${rarityColor(rarity)}">${item.price.toLocaleString()} A$T</td></tr><tr><td>Wallet</td><td>${app.user.wallet.toLocaleString()} A$T</td></tr><tr><td>After</td><td style="color:${can?'green':'red'}">${(app.user.wallet-item.price).toLocaleString()} A$T</td></tr></table><div style="text-align:center"><button class="w-btn" ${!can?'disabled':''} onclick="confirmBuy('${item.id}')">${can?'Buy':'Cant afford'}</button> <button class="w-btn" onclick="closeWindow('buy')">Cancel</button></div>`;openWindow('buy');}
+async function confirmBuy(id){if(!app.user)return;const item=app.listings.find(l=>l.id==id);if(!item||app.user.wallet<item.price)return;app.user.wallet-=item.price;await transferMoneyToSeller(item.seller,item.price);app.listings=app.listings.filter(l=>l.id!=id);await sendMessage(item.seller,'ShopIcon.png',`"${item.title}" sold to ${app.user.username} for ${item.price.toLocaleString()} A$T!`,'sale');await sendMessage(app.user.username,'InventoryIcon.png',`You bought "${item.title}" from ${item.seller}.`,'purchase');const rarity=item.rarity||getRarity(item.createdAt);if(SB){await SB.from('ast_listings').delete().eq('id',id);await SB.from('ast_inventory').insert({owner:app.user.username,title:item.title,description:item.desc||'',image_url:item.image_url||'',category:item.category,original_price:item.price,rarity,created_at_item:item.createdAt||new Date().toISOString()});await saveUserWallet();}else{const db=localDB();db.listings=db.listings.filter(l=>l.id!=id);if(!db.inventory[app.user.username])db.inventory[app.user.username]=[];db.inventory[app.user.username].push({...item,rarity,created_at_item:item.createdAt||new Date().toISOString(),boughtAt:Date.now()});saveLocal(db);}closeWindow('buy');renderMarketTable();updateWalletDisplay();confetti();toast('InventoryIcon.png',`Bought! Seller got ${item.price.toLocaleString()} A$T!`);}
+
+function sendOfferFor(listingId){if(!app.user)return;document.getElementById('offer-listing-id').value=listingId;openWindow('trades');switchTradeTab('offers');}
+async function sendOffer(){if(!app.user)return;const listingId=document.getElementById('offer-listing-id').value.trim();const amount=parseInt(document.getElementById('offer-amount').value);const result=document.getElementById('trade-result');if(!listingId||!amount||amount<1){result.textContent='Fill all fields.';return;}const item=app.listings.find(l=>l.id==listingId);if(!item){result.textContent='Listing not found.';return;}if(item.seller===app.user.username){result.textContent='Cannot offer on your own item.';return;}if(SB){await SB.from('ast_offers').insert({listing_id:listingId,from_user:app.user.username,to_user:item.seller,amount,status:'pending'});await SB.from('ast_messages').insert({username:item.seller,icon:'ShopIcon.png',content:`${app.user.username} offered ${amount.toLocaleString()} A$T for "${item.title}"!`,type:'offer',date:new Date().toISOString(),read:false});}else{const db=localDB();db.offers.push({id:db.nextId++,listing_id:listingId,from_user:app.user.username,to_user:item.seller,amount,status:'pending',created_at:new Date().toISOString()});if(!db.messages[item.seller])db.messages[item.seller]=[];db.messages[item.seller].push({username:item.seller,icon:'ShopIcon.png',content:`${app.user.username} offered ${amount.toLocaleString()} A$T for "${item.title}"!`,type:'offer',date:new Date().toISOString(),read:false});saveLocal(db);}result.textContent=`Offer sent to ${item.seller}!`;result.style.color='green';toast('ShopIcon.png','Offer sent!');}
+
+function switchTradeTab(tab){document.getElementById('trade-panel-trades').style.display=tab==='trades'?'':'none';document.getElementById('trade-panel-offers').style.display=tab==='offers'?'':'none';document.getElementById('trade-panel-newtrade').style.display=tab==='newtrade'?'':'none';document.getElementById('tab-trades').classList.toggle('active',tab==='trades');document.getElementById('tab-offers').classList.toggle('active',tab==='offers');document.getElementById('tab-newtrade').classList.toggle('active',tab==='newtrade');if(tab==='trades')loadMyTrades();if(tab==='offers')loadMyOffers();if(tab==='newtrade'){renderTradeYourItems();document.getElementById('trade-with-user').addEventListener('input',debounce(loadTradeUserItems,500));}}
+async function loadTrades(){renderTradeYourItems();}
+function renderTradeYourItems(){if(!app.user)return;const grid=document.getElementById('trade-your-items');const items=app.inventory;if(!items.length){grid.innerHTML='<div style="color:#888;padding:10px">No items in inventory.</div>';return;}grid.innerHTML=items.map((item,idx)=>{const rarity=item.rarity||getRarity(item.created_at_item);const selected=app.selectedTradeItems.includes(idx);return`<div class="trade-item${selected?' selected':''}" onclick="toggleTradeItem(${idx})" style="border-color:${rarityColor(rarity)}">${item.image_url?`<img src="${esc(item.image_url)}">`:'<div style="width:40px;height:40px;background:#eee">?</div>'}<div>${esc(item.title)}</div></div>`;}).join('');}
+function toggleTradeItem(idx){const i=app.selectedTradeItems.indexOf(idx);if(i>=0)app.selectedTradeItems.splice(i,1);else app.selectedTradeItems.push(idx);renderTradeYourItems();}
+async function loadTradeUserItems(){const user=document.getElementById('trade-with-user').value.trim();if(!user||user===app.user.username){document.getElementById('trade-their-items').innerHTML='<div style="color:#888">Enter username.</div>';app.selectedTradeUser=null;app.selectedTradeUserItems=[];return;}app.selectedTradeUser=user;let items=[];if(SB){const{data}=await SB.from('ast_inventory').select('*').eq('owner',user).order('bought_at',{ascending:false}).limit(30);items=(data||[]).map(r=>({title:r.title,image_url:r.image_url||'',rarity:r.rarity||getRarity(r.created_at_item),price:r.original_price}));}else{const db=localDB();items=(db.inventory?.[user]||[]).slice(-30).reverse();}const grid=document.getElementById('trade-their-items');if(!items.length){grid.innerHTML='<div style="color:#888">User has no items.</div>';return;}grid.innerHTML=items.map(item=>{const rarity=item.rarity||getRarity(item.created_at_item);return`<div class="trade-item" style="border-color:${rarityColor(rarity)}">${item.image_url?`<img src="${esc(item.image_url)}">`:'<div style="width:40px;height:40px;background:#eee">?</div>'}<div>${esc(item.title)}</div></div>`;}).join('');}
+async function submitTrade(){if(!app.user||!app.selectedTradeUser)return;if(!app.selectedTradeItems.length){document.getElementById('trade-result').textContent='Select items to trade.';return;}const result=document.getElementById('trade-result');const yourItems=app.selectedTradeItems.map(i=>app.inventory[i]);if(SB){const tradeData={from_user:app.user.username,to_user:app.selectedTradeUser,from_items:JSON.stringify(yourItems),to_items:'[]',status:'pending'};await SB.from('ast_trades').insert(tradeData);await SB.from('ast_messages').insert({username:app.selectedTradeUser,icon:'ShopIcon.png',content:`${app.user.username} sent you a trade request with ${yourItems.length} item(s)!`,type:'trade',date:new Date().toISOString(),read:false});}else{const db=localDB();db.trades.push({id:db.nextId++,from_user:app.user.username,to_user:app.selectedTradeUser,from_items:JSON.stringify(yourItems),to_items:'[]',status:'pending',created_at:new Date().toISOString()});if(!db.messages[app.selectedTradeUser])db.messages[app.selectedTradeUser]=[];db.messages[app.selectedTradeUser].push({username:app.selectedTradeUser,icon:'ShopIcon.png',content:`${app.user.username} sent you a trade request!`,type:'trade',date:new Date().toISOString(),read:false});saveLocal(db);}result.textContent='Trade request sent!';result.style.color='green';app.selectedTradeItems=[];renderTradeYourItems();toast('ShopIcon.png','Trade sent!');}
+async function loadMyTrades(){if(!app.user)return;let trades=[];if(SB){const{data}=await SB.from('ast_trades').select('*').or(`from_user.eq.${app.user.username},to_user.eq.${app.user.username}`).order('created_at',{ascending:false}).limit(30);trades=data||[];}else{const db=localDB();trades=(db.trades||[]).filter(t=>t.from_user===app.user.username||t.to_user===app.user.username).reverse();}document.getElementById('my-trades-list').innerHTML=trades.length?trades.map(t=>`<div class="offer-row"><span>${t.from_user===app.user.username?'To':'From'} ${esc(t.from_user===app.user.username?t.to_user:t.from_user)}</span><span>${t.status}</span><span>${new Date(t.created_at).toLocaleDateString()}</span></div>`).join(''):'<div style="color:#888">No trades.</div>';}
+async function loadMyOffers(){if(!app.user)return;let offers=[];if(SB){const{data}=await SB.from('ast_offers').select('*').or(`from_user.eq.${app.user.username},to_user.eq.${app.user.username}`).order('created_at',{ascending:false}).limit(30);offers=data||[];}else{const db=localDB();offers=(db.offers||[]).filter(o=>o.from_user===app.user.username||o.to_user===app.user.username).reverse();}document.getElementById('my-offers-list').innerHTML=offers.length?offers.map(o=>`<div class="offer-row"><span>${o.from_user===app.user.username?'You':'From'} ${esc(o.from_user===app.user.username?o.to_user:o.from_user)}</span><span>${o.amount.toLocaleString()} A$T</span><span>${o.status}</span></div>`).join(''):'<div style="color:#888">No offers.</div>';}
+function debounce(fn,ms){let t;return(...args)=>{clearTimeout(t);t=setTimeout(()=>fn(...args),ms);};}
+
+function buildPostForm(){const sel=document.getElementById('post-cat');if(sel?.options.length>0)return;CATEGORIES.filter(c=>c.id!=='all').forEach(c=>sel.innerHTML+=`<option value="${c.id}">${c.label}</option>`);clearImage();}
+async function submitPost(){if(!app.user)return;const title=document.getElementById('post-title').value.trim(),cat=document.getElementById('post-cat').value,price=parseInt(document.getElementById('post-price').value),desc=document.getElementById('post-desc').value.trim(),err=document.getElementById('post-err');err.style.display='none';if(!title||!cat||!price||price<1){err.textContent='Fill all fields.';err.style.display='block';return;}let imageUrl='';if(app.postImageFile&&SB)imageUrl=await uploadImageToStorage(app.postImageFile);const listing={title,description:desc||'',image_url:imageUrl,category:cat,price,seller:app.user.username,rarity:'common'};if(SB){const{data,error}=await SB.from('ast_listings').insert(listing).select().single();if(error){err.textContent=error.message;err.style.display='block';return;}app.listings.unshift({...listing,id:data.id,desc:listing.description,date:Date.now(),sellerIsAdmin:app.user.isAdmin,createdAt:data.created_at});}else{const db=localDB();const id=db.nextId++;const ni={...listing,id,desc:listing.description,date:Date.now(),image_url:imageUrl||'',sellerIsAdmin:app.user.isAdmin,createdAt:new Date().toISOString()};db.listings.push(ni);saveLocal(db);app.listings.unshift(ni);}closeWindow('post');renderMarketTable();confetti();toast('PostadIcon.png','Posted!');document.getElementById('post-title').value='';document.getElementById('post-desc').value='';document.getElementById('post-price').value='100';clearImage();}
+
+async function renderInventory(){if(!app.user)return;let inv=[];if(SB){const{data}=await SB.from('ast_inventory').select('*').eq('owner',app.user.username).order('bought_at',{ascending:false});inv=(data||[]).map(r=>({id:r.id,title:r.title,image_url:r.image_url||'',price:r.original_price,rarity:r.rarity||getRarity(r.created_at_item),boughtAt:new Date(r.bought_at).getTime(),created_at_item:r.created_at_item}));app.inventory=inv;}else{const db=localDB();inv=(db.inventory?.[app.user.username]||[]).slice().reverse();app.inventory=inv;}document.getElementById('inv-header').innerHTML=`${userPicHTML(app.user.username,'profile-pic-small')} <b>${esc(app.user.username)}${adminBadge(app.user.isAdmin)}</b> | ${app.user.wallet.toLocaleString()} A$T | ${inv.length} items`;document.getElementById('inv-status').textContent=inv.length+' items';const grid=document.getElementById('inv-grid');if(!inv.length){grid.innerHTML='<div style="padding:20px;color:#888">Empty.</div>';return;}grid.innerHTML='';for(const item of inv){const d=document.createElement('div');d.className='inv-item';d.style.borderColor=rarityColor(item.rarity||'common');d.title=item.title+'\n'+new Date(item.boughtAt).toLocaleString();d.innerHTML=`${item.image_url?`<img class="inv-thumb" src="${esc(item.image_url)}">`:'<div style="width:48px;height:48px;background:#eee">?</div>'}<div class="inv-name">${esc(item.title)}</div>${rarityBadge(item.rarity||'common')}<div class="inv-price">${(item.price||0).toLocaleString()} A$T</div>`;grid.appendChild(d);}}
+
+async function sendMessage(to,icon,content,type){const msg={username:to,icon,content,type,date:new Date().toISOString(),read:false};if(SB)await SB.from('ast_messages').insert(msg);else{const db=localDB();if(!db.messages[to])db.messages[to]=[];db.messages[to].push({...msg,id:db.nextId++});saveLocal(db);}if(app.user?.username===to)loadMessages();}
+async function loadMessages(){if(!app.user)return;if(SB){const{data}=await SB.from('ast_messages').select('*').eq('username',app.user.username).order('date',{ascending:false}).limit(50);app.messages=data||[];}else{const db=localDB();app.messages=(db.messages?.[app.user.username]||[]).slice(-50).reverse();}app.unreadMessages=app.messages.filter(m=>!m.read).length;updateTaskbar();}
+function renderMessages(){if(!app.user)return;const body=document.getElementById('messages-body');if(!app.messages.length){body.innerHTML='<div style="text-align:center;color:#888;padding:20px;">No messages.</div>';return;}document.getElementById('msg-status').textContent=app.messages.length+' messages';body.innerHTML='';for(const msg of app.messages){const row=document.createElement('div');row.className='msg-row'+(msg.read?'':' unread');const d=new Date(msg.date);row.innerHTML=`<img class="msg-icon" src="${esc(msg.icon||'MessagesIcon.png')}"><div class="msg-content">${esc(msg.content)}</div><div class="msg-date">${d.toLocaleDateString()} ${d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</div>`;body.appendChild(row);}}
+async function markAllMessagesRead(){if(!app.user)return;app.messages.forEach(m=>m.read=true);app.unreadMessages=0;updateTaskbar();if(SB)await SB.from('ast_messages').update({read:true}).eq('username',app.user.username).eq('read',false);else{const db=localDB();if(db.messages?.[app.user.username]){db.messages[app.user.username].forEach(m=>m.read=true);saveLocal(db);}}}
+async function clearAllMessages(){if(!app.user)return;if(!confirm('Delete all messages?'))return;app.messages=[];app.unreadMessages=0;updateTaskbar();if(SB)await SB.from('ast_messages').delete().eq('username',app.user.username);else{const db=localDB();if(db.messages)db.messages[app.user.username]=[];saveLocal(db);}renderMessages();toast('MessagesIcon.png','Messages cleared.');}
+
+async function searchProfile(){const q=document.getElementById('profile-search').value.trim(),rd=document.getElementById('profile-result');if(!q){rd.innerHTML='Enter username.';return;}rd.innerHTML='Searching...';let ud=null,inv=[],list=[];if(SB){const{data:u}=await SB.from('ast_users').select('*').eq('username',q).single();if(!u){rd.innerHTML='Not found.';return;}ud=u;const{data:i}=await SB.from('ast_inventory').select('*').eq('owner',q).order('bought_at',{ascending:false}).limit(20);inv=(i||[]).map(r=>({...r,rarity:r.rarity||getRarity(r.created_at_item)}));const{data:l}=await SB.from('ast_listings').select('*').eq('seller',q).order('created_at',{ascending:false}).limit(20);list=(l||[]).map(r=>({...r,rarity:r.rarity||getRarity(r.created_at)}));}else{const db=localDB();if(!db.users[q]){rd.innerHTML='Not found.';return;}ud=db.users[q];ud.username=q;ud.is_admin=ud.isAdmin||false;ud.created_at_profile=ud.createdAt;ud.profile_image=ud.profileImage;inv=(db.inventory?.[q]||[]).slice(-20).reverse();list=(db.listings||[]).filter(l=>l.seller===q).slice(-20).reverse();}const pic=ud.profile_image?`<img class="profile-pic-medium" src="${esc(ud.profile_image)}">`:'<div class="profile-pic-medium" style="background:#eee;display:flex;align-items:center;justify-content:center;font-size:20px">?</div>';rd.innerHTML=`<div class="profile-section"><div style="display:flex;align-items:center;gap:10px">${pic}<div><h3>${esc(q)}${adminBadge(ud.is_admin)}</h3><div style="font-size:10px">💰 ${(ud.wallet||0).toLocaleString()} A$T</div><div style="font-size:9px;color:#888">Account age: ${accountAge(ud.created_at_profile)}</div><div style="font-size:9px;color:#888">Created: ${ud.created_at_profile?new Date(ud.created_at_profile).toLocaleDateString():'Unknown'}</div></div></div></div><div class="profile-section"><h3>Inventory (${inv.length})</h3><div style="display:flex;flex-wrap:wrap;gap:4px">${inv.length?inv.map(i=>{const r=i.rarity||getRarity(i.created_at_item);return`<div style="width:64px;text-align:center;font-size:9px;border:2px solid ${rarityColor(r)};padding:2px">${i.image_url?`<img src="${esc(i.image_url)}" style="width:40px;height:40px;object-fit:cover">`:'<div style="width:40px;height:40px;background:#eee;margin:0 auto">?</div>'}<div>${esc(i.title)}</div>${rarityBadge(r)}</div>`;}).join(''):'<span style="color:#888">Empty</span>'}</div></div><div class="profile-section"><h3>Listings (${list.length})</h3>${list.length?list.map(l=>{const r=l.rarity||getRarity(l.created_at);return`<div style="display:flex;align-items:center;gap:6px;padding:3px;border-bottom:1px solid #eee;font-size:10px">${l.image_url?`<img src="${esc(l.image_url)}" style="width:24px;height:24px;object-fit:cover">`:''}<span>${esc(l.title)}</span>${rarityBadge(r)}<span style="color:${rarityColor(r)};margin-left:auto">${(l.price||0).toLocaleString()} A$T</span></div>`;}).join(''):'<span style="color:#888">None</span>'}</div>`;}
+
+function buildDesktopIcons(){const icons=[{icon:'ShopIcon.png',label:'Marketplace',action:()=>openWindow('market')},{icon:'PostadIcon.png',label:'Post Ad',action:()=>{if(!app.user)openWindow('auth');else openWindow('post');}},{icon:'InventoryIcon.png',label:'Inventory',action:()=>{if(!app.user)openWindow('auth');else openWindow('inventory');}},{icon:'MessagesIcon.png',label:'Hangout',action:()=>{if(!app.user)openWindow('auth');else openWindow('hangout');}},{icon:'MessagesIcon.png',label:'Messages',action:()=>{if(!app.user)openWindow('auth');else openWindow('messages');}},{icon:'ShopIcon.png',label:'Trades',action:()=>{if(!app.user)openWindow('auth');else openWindow('trades');}},{icon:'LoginIcon.png',label:'Settings',action:()=>{if(!app.user)openWindow('auth');else openWindow('settings');}},{icon:'ProfileIcon.png',label:'Profiles',action:()=>openWindow('profile')},{icon:'ProfileIcon.png',label:'About AST',action:()=>openWindow('about')},{icon:'LoginIcon.png',label:'Login',action:()=>openWindow('auth')}];const c=document.getElementById('desktop-icons');for(const ic of icons){const d=document.createElement('div');d.className='desktop-icon';d.innerHTML=`<img class="icon-img" src="${ic.icon}"><span class="icon-label">${ic.label}</span>`;d.addEventListener('dblclick',ic.action);c.appendChild(d);}}
+
+// =============================================
+// VOICE CALL SYSTEM
+// =============================================
+let callStream=null,callAudioContext=null,callAnalyser=null,callSpeakingInterval=null,callMuted=false,callDeafened=false,callActiveContact=null,callLocalStream=null;
+
+async function startCall(contactUsername){
+  if(!app.user){toast('LoginIcon.png','Login first!');return;}
+  if(callStream){endCall();}
+  callActiveContact=contactUsername;
+  document.getElementById('call-contact-name').textContent=contactUsername;
+  const myPic=app.user.profileImage||getProfilePic(app.user.username);
+  const theirPic=getProfilePic(contactUsername);
+  document.getElementById('call-my-name').textContent=app.user.username;
+  document.getElementById('call-their-name').textContent=contactUsername;
+  const myAv=document.getElementById('call-my-avatar'),theirAv=document.getElementById('call-their-avatar');
+  if(myPic){myAv.src=myPic;myAv.style.display='';}else{myAv.style.display='flex';myAv.innerHTML='👤';}
+  if(theirPic){theirAv.src=theirPic;theirAv.style.display='';}else{theirAv.style.display='flex';theirAv.innerHTML='👤';}
+  try{
+    callLocalStream=await navigator.mediaDevices.getUserMedia({audio:true});
+    callStream=callLocalStream;
+    callAudioContext=new(window.AudioContext||window.webkitAudioContext)();
+    const source=callAudioContext.createMediaStreamSource(callStream);
+    callAnalyser=callAudioContext.createAnalyser();callAnalyser.fftSize=256;
+    source.connect(callAnalyser);
+    const dataArray=new Uint8Array(callAnalyser.frequencyBinCount);
+    callSpeakingInterval=setInterval(()=>{callAnalyser.getByteFrequencyData(dataArray);const avg=dataArray.reduce((a,b)=>a+b,0)/dataArray.length;const speaking=avg>30&&!callMuted;const myAvEl=document.getElementById('call-my-avatar');if(speaking){myAvEl.classList.add('speaking');}else{myAvEl.classList.remove('speaking');}},100);
+    setInterval(()=>{if(!callActiveContact)return;const theirAvEl=document.getElementById('call-their-avatar');if(Math.random()<0.15&&!callDeafened){theirAvEl.classList.add('speaking');setTimeout(()=>theirAvEl.classList.remove('speaking'),800+Math.random()*1200);}},1500);
+    document.getElementById('call-status').textContent='Connected';
+    document.getElementById('btn-mute-mic').classList.remove('muted');document.getElementById('btn-mute-call').classList.remove('muted');
+    openWindow('call');
+    await sendMessage(contactUsername,'📞',`${app.user.username} started a voice call with you!`,'call');
+    toast('📞',`Calling ${contactUsername}...`);
+  }catch(e){toast('LoginIcon.png','Microphone access denied.');}
+}
+function toggleMuteMic(){callMuted=!callMuted;const btn=document.getElementById('btn-mute-mic');if(callMuted){btn.classList.add('muted');btn.textContent='🔇';document.getElementById('call-status').textContent='Mic muted';if(callLocalStream)callLocalStream.getAudioTracks().forEach(t=>t.enabled=false);}else{btn.classList.remove('muted');btn.textContent='🎤';document.getElementById('call-status').textContent='Connected';if(callLocalStream)callLocalStream.getAudioTracks().forEach(t=>t.enabled=true);}}
+function toggleMuteCall(){callDeafened=!callDeafened;const btn=document.getElementById('btn-mute-call');if(callDeafened){btn.classList.add('muted');btn.textContent='🔕';document.getElementById('call-status').textContent='Deafened';if(!callMuted)toggleMuteMic();document.getElementById('btn-mute-mic').disabled=true;}else{btn.classList.remove('muted');btn.textContent='🔇';document.getElementById('call-status').textContent='Connected';document.getElementById('btn-mute-mic').disabled=false;if(callMuted)toggleMuteMic();}}
+function endCall(){if(callSpeakingInterval){clearInterval(callSpeakingInterval);callSpeakingInterval=null;}if(callStream){callStream.getTracks().forEach(t=>t.stop());callStream=null;callLocalStream=null;}if(callAudioContext){callAudioContext.close();callAudioContext=null;}callAnalyser=null;callMuted=false;callDeafened=false;callActiveContact=null;document.getElementById('call-status').textContent='Call ended';document.getElementById('btn-mute-mic').classList.remove('muted');document.getElementById('btn-mute-call').classList.remove('muted');document.getElementById('btn-mute-mic').disabled=false;closeWindow('call');toast('📞','Call ended');}
+
+// =============================================
+// BOOT
+// =============================================
+async function boot(){
+  document.getElementById('loading-screen').style.display='none';
+  updateClock();buildDesktopIcons();
+  ['auth','market','post','inventory','buy','messages','hangout','profile','settings','trades','about','call'].forEach(registerWindow);
+  loadSeenPopups();
+  initSupabase().then(()=>tryAutoLogin()).then(()=>{
+    if(!app.user){openWindow('auth');openWindow('market');focusWindow('auth');}
+    else{openWindow('market');startLivePolling();startHangoutPolling();}
+  });
+}
+const cfStyle=document.createElement('style');cfStyle.textContent='@keyframes cfFall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(540deg);opacity:0}}';document.head.appendChild(cfStyle);
+boot();
+</script>
+</body>
+</html>
